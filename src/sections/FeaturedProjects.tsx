@@ -8,7 +8,10 @@ export function FeaturedProjects() {
   const featuredProjects = PROJECTS.filter(p => p.featured).slice(0, 3);
 
   return (
-    <section id="projects" className="py-20 relative">
+    <section id="projects" className="py-28 relative">
+      {/* Section top divider */}
+      <div className="section-divider absolute top-0 left-0 right-0" />
+      
       <Container>
         <RevealOnScroll>
           <SectionTitle 

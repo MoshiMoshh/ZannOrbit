@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import SplitType from 'split-type';
-import { ArrowUpRight, Download, Globe, Briefcase, Camera, Mail, TerminalSquare } from 'lucide-react';
+import { ArrowUpRight, Download, Globe, Briefcase, Camera, Mail, Sparkles } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { GlassCard } from '@/components/ui/GlassCard';
@@ -71,24 +71,27 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+      {/* Background Grid Pattern */}
+      <div className="absolute inset-0 dot-pattern opacity-50 pointer-events-none" />
+      
       {/* Animated Background Orbs */}
       <motion.div 
-        animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+        animate={{ scale: [1, 1.2, 1], opacity: [0.08, 0.15, 0.08] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-20 right-0 w-[500px] h-[500px] bg-white/10 rounded-full blur-[120px] -z-10 pointer-events-none" 
+        className="absolute -top-20 -right-20 w-[600px] h-[600px] bg-accent-purple/20 rounded-full blur-[150px] -z-10 pointer-events-none" 
       />
       <motion.div 
-        animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
+        animate={{ scale: [1, 1.3, 1], opacity: [0.05, 0.12, 0.05] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-white/5 rounded-full blur-[120px] -z-10 pointer-events-none" 
+        className="absolute -bottom-20 -left-20 w-[500px] h-[500px] bg-accent-blue/15 rounded-full blur-[150px] -z-10 pointer-events-none" 
       />
 
       {/* Social Rail - Apple visionOS Style Glass */}
       <div className="hidden xl:flex fixed left-8 top-1/2 -translate-y-1/2 flex-col gap-6 z-40">
         <GlassCard 
           border={false}
-          className="p-3 flex flex-col gap-3 !rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_0_0_1px_rgba(255,255,255,0.05),inset_0_1px_1px_rgba(255,255,255,0.15)] bg-white/[0.04] backdrop-saturate-150" 
+          className="p-3 flex flex-col gap-2 !rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_0_0_1px_rgba(255,255,255,0.05),inset_0_1px_1px_rgba(255,255,255,0.1)] bg-white/[0.03] backdrop-saturate-150" 
           opacity={0} 
           blur={48}
         >
@@ -97,41 +100,55 @@ export function Hero() {
               key={idx}
               href={link.href}
               aria-label={link.label}
-              className="w-11 h-11 relative z-10 flex items-center justify-center rounded-full text-secondary hover:text-primary transition-all duration-300 hover:bg-white/10 hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] group"
+              className="w-10 h-10 relative z-10 flex items-center justify-center rounded-full text-secondary hover:text-primary transition-all duration-300 hover:bg-white/10 group"
               onMouseEnter={() => setVariant('hover')}
               onMouseLeave={() => setVariant('default')}
             >
-              <link.icon className="w-[22px] h-[22px] transition-transform duration-300 group-hover:scale-110" strokeWidth={1.5} />
+              <link.icon className="w-[18px] h-[18px] transition-transform duration-300 group-hover:scale-110" strokeWidth={1.5} />
             </a>
           ))}
         </GlassCard>
       </div>
 
       <Container className="max-w-[1400px]">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid lg:grid-cols-12 gap-16 lg:gap-10 items-center">
           
-          {/* Left Column */}
-          <div className="flex flex-col gap-6 lg:col-span-5 lg:pl-12 xl:pl-16">
+          {/* Left Column — Hero Text */}
+          <div className="flex flex-col gap-8 lg:col-span-5 lg:pl-12 xl:pl-16">
+            
+            {/* Status Badge */}
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="flex items-center gap-2.5 w-fit"
+            >
+              <div className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              </div>
+              <span className="text-xs font-medium text-secondary tracking-wide">Available for new projects</span>
+            </motion.div>
 
             <h1 
               ref={headingRef}
-              className="text-6xl md:text-7xl lg:text-[90px] font-bold leading-[1.05] tracking-tight"
+              className="text-5xl md:text-6xl lg:text-[80px] font-bold leading-[1.05] tracking-tight"
             >
               <span className="block text-primary">Hi, I'm</span>
-              <span className="block text-secondary">Zann.</span>
+              <span className="block gradient-text">Zann.</span>
             </h1>
 
             <RevealOnScroll delay={0.4}>
-              <h2 className="text-xl md:text-2xl font-semibold text-primary">
-                Fullstack Developer · ZannVoid Digital
+              <h2 className="text-lg md:text-xl font-medium text-secondary">
+                Fullstack Developer <span className="text-white/20 mx-2">·</span> <span className="text-secondary/80">ZannVoid Digital</span>
               </h2>
-              <p className="text-secondary text-base max-w-[420px] mt-4 leading-relaxed min-h-[72px]">
+              <p className="text-secondary/80 text-base max-w-[420px] mt-4 leading-relaxed min-h-[72px]">
                 {typedText}
-                <span className="inline-block w-[2px] h-5 ml-0.5 bg-primary animate-pulse align-middle" />
+                <span className="inline-block w-[2px] h-5 ml-0.5 bg-accent-purple animate-pulse align-middle" />
               </p>
             </RevealOnScroll>
 
-            <RevealOnScroll delay={0.5} className="flex flex-wrap items-center gap-4 mt-2">
+            <RevealOnScroll delay={0.5} className="flex flex-wrap items-center gap-4 mt-1">
               <Button variant="primary" icon={ArrowUpRight} magnetic>
                 View My Work
               </Button>
@@ -141,64 +158,65 @@ export function Hero() {
             </RevealOnScroll>
           </div>
 
-          {/* Right Column - Complex Layout from Image */}
-          <div className="relative lg:col-span-7 h-auto lg:h-[500px] flex flex-col lg:block mt-12 lg:mt-0 w-full overflow-hidden lg:overflow-visible">
-            <RevealOnScroll y={40} duration={1} className="w-full h-full flex flex-col lg:block relative">
+          {/* Right Column — Bento-style Cards */}
+          <div className="relative lg:col-span-7 flex flex-col gap-5 mt-8 lg:mt-0 w-full">
+            <RevealOnScroll y={30} duration={0.8} className="w-full flex flex-col gap-5">
               
-              <GlassCard className="relative lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2 w-full lg:w-[85%] h-auto lg:h-[90%] rounded-2xl overflow-visible z-10 flex flex-col justify-center p-6 lg:p-10" opacity={0.03} blur={12}>
-                
-                {/* Text Block */}
-                <div className="w-full lg:max-w-[280px]">
-                  <h3 className="text-xl md:text-2xl text-secondary leading-relaxed mb-6">
+              {/* Top Row: Statement Card + Available Badge */}
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-5">
+                {/* Statement Card */}
+                <GlassCard className="sm:col-span-3 p-7 flex flex-col justify-center" opacity={0.03} blur={16}>
+                  <h3 className="text-xl md:text-2xl text-secondary leading-relaxed">
                     Building digital<br/>
                     experiences with<br/>
                     <span className="font-bold text-primary">clean code</span> and<br/>
-                    <span className="font-bold text-primary">great design.</span>
+                    <span className="font-bold gradient-text">great design.</span>
                   </h3>
-                  
-                  <div className="w-full h-[1px] bg-border mb-6"></div>
-                  
-                  <div className="text-[10px] font-bold tracking-widest text-secondary uppercase mb-4">
-                    Technology Stack
-                  </div>
+                </GlassCard>
 
-                  {/* Grid */}
-                  <div className="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-4 gap-x-3 gap-y-4">
-                    {TECH_ICONS.map((tech) => (
-                      <div key={tech.name} className="flex flex-col items-center gap-1.5 group">
-                        <div className="w-12 h-12 rounded-xl bg-black/40 border border-white/5 flex items-center justify-center transition-all duration-300 group-hover:bg-white/5 group-hover:scale-110">
-                          <img 
-                            src={tech.url} 
-                            alt={tech.name} 
-                            className={`w-6 h-6 object-contain ${tech.invert ? 'brightness-0 invert opacity-70' : ''} ${tech.isRed ? 'brightness-0 invert sepia saturate-[5000%] hue-rotate-[-20deg]' : ''}`} 
-                          />
-                        </div>
-                        <span className="text-[9px] text-secondary/70 font-medium group-hover:text-primary transition-colors">{tech.name}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Floating Laptop/Code Editor on the right */}
+                {/* Available Badge Card */}
                 <motion.div 
-                  className="relative lg:absolute lg:-right-[20%] lg:top-1/2 lg:-translate-y-1/2 w-full lg:w-[85%] lg:min-w-[320px] z-20 mt-8 lg:mt-0"
-                  animate={{ y: ["0%", "-2%", "0%"] }}
+                  className="sm:col-span-2"
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <GlassCard className="p-6 h-full flex flex-col justify-between" opacity={0.04} blur={16}>
+                    <div className="w-10 h-10 rounded-xl bg-accent-purple/10 border border-accent-purple/20 flex items-center justify-center mb-4">
+                      <Sparkles className="w-5 h-5 text-accent-purple" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold text-primary mb-2 leading-tight">Open to<br/>Collaborate</div>
+                      <div className="text-xs text-secondary/70">Freelance & Full-time</div>
+                    </div>
+                  </GlassCard>
+                </motion.div>
+              </div>
+
+              {/* Bottom Row: Code Editor + Tech Stack */}
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-5">
+                {/* Code Editor Card */}
+                <motion.div 
+                  className="sm:col-span-3"
+                  animate={{ y: ["0%", "-1%", "0%"] }}
                   transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <GlassCard className="rounded-xl overflow-hidden shadow-2xl border-white/10" opacity={0.05} blur={20}>
+                  <GlassCard className="rounded-xl overflow-hidden shadow-2xl" opacity={0.04} blur={20}>
                     {/* Window Chrome */}
-                    <div className="flex items-center gap-2 px-4 py-3 bg-black/40">
+                    <div className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.02] border-b border-white/5">
                       <div className="flex gap-1.5">
                         <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
                         <div className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
                         <div className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
                       </div>
+                      <div className="flex-1 text-center">
+                        <span className="text-[10px] text-secondary/40 font-mono">Home.tsx</span>
+                      </div>
                     </div>
                     {/* Code Content */}
-                    <div className="p-5 font-mono text-[11px] leading-[1.8] bg-[#0A0A0A]/80 text-secondary/80 overflow-x-auto">
+                    <div className="p-4 font-mono text-[11px] leading-[1.9] bg-[#0A0A0A]/60 text-secondary/80 overflow-x-auto">
                       <div className="flex min-w-max">
-                        <div className="text-secondary/40 text-right pr-4 select-none flex flex-col gap-0.5">
-                          {[...Array(14)].map((_, i) => <span key={i}>{i+1}</span>)}
+                        <div className="text-secondary/30 text-right pr-4 select-none flex flex-col gap-0.5">
+                          {[...Array(10)].map((_, i) => <span key={i}>{i+1}</span>)}
                         </div>
                         <div className="flex flex-col gap-0.5">
                           <div><span className="text-purple-400">import</span> React <span className="text-purple-400">from</span> <span className="text-green-400">'react'</span>;</div>
@@ -206,16 +224,10 @@ export function Hero() {
                           <br/>
                           <div><span className="text-purple-400">const</span> <span className="text-blue-400">Home</span> = () {`=>`} {'{'}</div>
                           <div className="pl-4"><span className="text-purple-400">return</span> (</div>
-                          <div className="pl-8"><span className="text-secondary">{'<'}</span><span className="text-blue-400">section</span> className<span className="text-secondary">=</span><span className="text-green-400">"home"</span><span className="text-secondary">{'>'}</span></div>
-                          <div className="pl-12"><span className="text-secondary">{'<'}</span><span className="text-blue-400">motion.div</span> initial<span className="text-secondary">={`{{ opacity: 0, y: 20 }}`}</span></div>
-                          <div className="pl-16">animate<span className="text-secondary">={`{{ opacity: 1, y: 0 }}`}</span></div>
-                          <div className="pl-16">transition<span className="text-secondary">={`{{ duration: 0.6 }}`}</span></div>
-                          <div className="pl-12"><span className="text-secondary">{'>'}</span></div>
-                          <div className="pl-16 text-primary">Hi, I'm Zann.</div>
-                          <div className="pl-12"><span className="text-secondary">{'</'}</span><span className="text-blue-400">motion.div</span><span className="text-secondary">{'>'}</span></div>
-                          <div className="pl-8"><span className="text-secondary">{'</'}</span><span className="text-blue-400">section</span><span className="text-secondary">{'>'}</span></div>
-                          <div className="pl-4">{')'}</div>
-                          <div>{'}'}</div>
+                          <div className="pl-8"><span className="text-secondary">{'<'}</span><span className="text-blue-400">motion.div</span></div>
+                          <div className="pl-12">animate<span className="text-secondary">{`={{ opacity: 1 }}`}</span></div>
+                          <div className="pl-8"><span className="text-secondary">{'>'}</span></div>
+                          <div className="pl-12 text-accent-purple">Hello, World.</div>
                           <div><span className="text-purple-400">export default</span> <span className="text-blue-400">Home</span>;</div>
                         </div>
                       </div>
@@ -223,49 +235,48 @@ export function Hero() {
                   </GlassCard>
                 </motion.div>
 
-                {/* Floating "Available" badge */}
-                <motion.div
-                  className="relative lg:absolute lg:-right-4 lg:bottom-8 z-30 mt-8 lg:mt-0 self-start lg:self-auto"
-                  animate={{ y: [0, 8, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                >
-                  <GlassCard className="p-4 rounded-xl flex flex-col gap-3 min-w-[160px]" opacity={0.1} blur={16}>
-                    <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-                      <TerminalSquare className="w-4 h-4 text-primary" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-medium text-primary mb-2 leading-tight">Available for<br/>new projects</div>
-                      <div className="flex items-center gap-2">
-                        <div className="relative flex h-2 w-2">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                {/* Tech Stack Card */}
+                <GlassCard className="sm:col-span-2 p-5" opacity={0.03} blur={12}>
+                  <div className="text-[9px] font-bold tracking-[0.15em] text-secondary/60 uppercase mb-4">
+                    Tech Stack
+                  </div>
+                  <div className="grid grid-cols-4 gap-x-2 gap-y-3">
+                    {TECH_ICONS.map((tech) => (
+                      <div key={tech.name} className="flex flex-col items-center gap-1.5 group cursor-default">
+                        <div className="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center transition-all duration-300 group-hover:bg-white/[0.06] group-hover:scale-110 group-hover:border-white/10">
+                          <img 
+                            src={tech.url} 
+                            alt={tech.name} 
+                            className={`w-5 h-5 object-contain ${tech.invert ? 'brightness-0 invert opacity-70' : ''} ${tech.isRed ? 'brightness-0 invert sepia saturate-[5000%] hue-rotate-[-20deg]' : ''}`} 
+                          />
                         </div>
-                        <span className="text-xs text-secondary/80">Open to work</span>
+                        <span className="text-[8px] text-secondary/50 font-medium group-hover:text-secondary transition-colors">{tech.name}</span>
                       </div>
-                    </div>
-                  </GlassCard>
-                </motion.div>
-
-              </GlassCard>
+                    ))}
+                  </div>
+                </GlassCard>
+              </div>
 
             </RevealOnScroll>
           </div>
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-secondary">SCROLL DOWN</span>
-          <div className="w-7 h-7 rounded-full border border-secondary flex items-center justify-center mt-1">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.3 }}
+          transition={{ delay: 2, duration: 1 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-[9px] uppercase tracking-[0.25em] text-secondary font-medium">Scroll</span>
+          <div className="w-5 h-8 rounded-full border border-white/10 flex items-start justify-center pt-1.5">
             <motion.div 
-              animate={{ y: [-2, 2, -2] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 5v14M19 12l-7 7-7-7"/>
-              </svg>
-            </motion.div>
+              animate={{ y: [0, 8, 0], opacity: [1, 0, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="w-1 h-1 rounded-full bg-white/40"
+            />
           </div>
-        </div>
+        </motion.div>
       </Container>
     </section>
   );

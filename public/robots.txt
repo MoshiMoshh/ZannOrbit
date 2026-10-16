@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zannvoid.my.id/sitemap.xml

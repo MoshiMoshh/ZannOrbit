@@ -73,40 +73,40 @@ export function Navbar() {
         initial={{ y: -100, x: "-50%", opacity: 0 }}
         animate={{ y: 0, x: "-50%", opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-        className="fixed top-6 left-1/2 z-50 w-[95%] max-w-[1320px] rounded-full shadow-[0_4px_30px_rgba(0,0,0,0.1)]"
+        className="fixed top-6 left-1/2 z-50 w-[95%] max-w-[1320px] rounded-2xl"
         style={{
-          backgroundColor: `rgba(255, 255, 255, 0.03)`,
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+          backgroundColor: `rgba(10, 10, 11, 0.6)`,
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
           border: `1px solid ${TOKENS.colors.border}`,
           transition: 'max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), padding 0.6s cubic-bezier(0.16, 1, 0.3, 1), top 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.6s cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
         <style>{`
           .nav-scrolled {
-            max-width: 800px !important;
-            background-color: rgba(255, 255, 255, 0.05) !important;
-            backdrop-filter: blur(25px) !important;
-            -webkit-backdrop-filter: blur(25px) !important;
+            max-width: 720px !important;
+            background-color: rgba(10, 10, 11, 0.85) !important;
+            backdrop-filter: blur(30px) !important;
+            -webkit-backdrop-filter: blur(30px) !important;
             top: 16px !important;
             border-radius: 9999px !important;
-            padding-top: 4px !important;
-            padding-bottom: 4px !important;
+            padding-top: 2px !important;
+            padding-bottom: 2px !important;
           }
         `}</style>
         
-        <div className="flex items-center justify-between px-6 lg:px-8 py-4 transition-all duration-500" id="nav-inner">
-          <a href="#home" className="text-xl font-bold tracking-tight text-primary hover:opacity-80 transition-opacity">
-            ZannOrbit
+        <div className="flex items-center justify-between px-5 lg:px-7 py-3 transition-all duration-500" id="nav-inner">
+          <a href="#home" className="text-lg font-bold tracking-tight text-primary hover:opacity-80 transition-opacity">
+            Zann<span className="text-accent-purple">.</span>
           </a>
 
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <Magnetic key={item.label}>
                 <a
                   href={item.href}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors ${
-                    activeItem === item.label ? 'text-primary' : 'text-secondary hover:text-primary'
+                  className={`relative px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+                    activeItem === item.label ? 'text-primary' : 'text-secondary/70 hover:text-primary'
                   }`}
                   onClick={() => setActiveItem(item.label)}
                 >
@@ -114,7 +114,7 @@ export function Navbar() {
                   {activeItem === item.label && (
                     <motion.div
                       layoutId="navbar-active-dot"
-                      className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"
+                      className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-accent-purple rounded-full"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -135,7 +135,7 @@ export function Navbar() {
             onClick={() => setIsMobileMenuOpen(true)}
             aria-label="Open mobile menu"
           >
-            <Menu size={24} />
+            <Menu size={22} />
           </button>
         </div>
       </motion.nav>
@@ -150,7 +150,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[99] lg:hidden"
+              className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[99] lg:hidden"
             />
             
             {/* Sidebar Drawer */}
@@ -159,38 +159,42 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-background/95 backdrop-blur-xl border-l border-white/10 z-[100] p-6 flex flex-col lg:hidden"
+              className="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-background/98 backdrop-blur-xl border-l border-white/5 z-[100] p-8 flex flex-col lg:hidden"
             >
-              <div className="flex justify-end mb-8">
+              <div className="flex justify-between items-center mb-12">
+                <span className="text-lg font-bold text-primary">Zann<span className="text-accent-purple">.</span></span>
                 <button
                   className="p-2 text-secondary hover:text-primary transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                   aria-label="Close mobile menu"
                 >
-                  <X size={24} />
+                  <X size={22} />
                 </button>
               </div>
               
-              <div className="flex flex-col gap-6">
-                {NAV_ITEMS.map((item) => (
+              <div className="flex flex-col gap-1">
+                {NAV_ITEMS.map((item, idx) => (
                   <a
                     key={item.label}
                     href={item.href}
-                    className={`text-2xl font-medium transition-colors ${
-                      activeItem === item.label ? 'text-primary' : 'text-secondary hover:text-primary'
+                    className={`text-xl font-medium py-3 px-4 rounded-xl transition-all ${
+                      activeItem === item.label 
+                        ? 'text-primary bg-white/[0.03]' 
+                        : 'text-secondary/60 hover:text-primary hover:bg-white/[0.02]'
                     }`}
                     onClick={() => {
                       setActiveItem(item.label);
                       setIsMobileMenuOpen(false);
                     }}
                   >
+                    <span className="text-[10px] font-mono text-secondary/30 mr-3">{String(idx + 1).padStart(2, '0')}</span>
                     {item.label}
                   </a>
                 ))}
               </div>
 
               <div className="mt-auto pb-4">
-                 <Button variant="outline" className="w-full justify-center" icon={ArrowUpRight}>
+                 <Button variant="primary" className="w-full justify-center" icon={ArrowUpRight}>
                    Hire Me
                  </Button>
               </div>

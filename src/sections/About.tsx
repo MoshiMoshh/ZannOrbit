@@ -6,6 +6,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SKILLS } from '@/data/skills';
 import { RevealOnScroll } from '@/components/animation/RevealOnScroll';
+import { motion } from 'framer-motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,88 +40,112 @@ export function About() {
     });
   }, []);
 
+  const STATS = [
+    { value: '5+', label: 'Years Experience' },
+    { value: '100+', label: 'Projects Completed' },
+    { value: '30+', label: 'Happy Clients' },
+  ];
+
   return (
-    <section id="about" className="py-20">
+    <section id="about" className="py-28 relative">
+      {/* Section top divider */}
+      <div className="section-divider absolute top-0 left-0 right-0" />
+      
       <Container>
-        <div className="flex flex-col gap-24">
+        <div className="flex flex-col gap-28">
           
           {/* About Panel */}
           <RevealOnScroll>
-            <GlassCard className="p-6 md:p-10 lg:p-12">
-              <SectionTitle eyebrow="ABOUT ME" className="mb-8" />
-              
-              <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-center">
-                {/* Photo */}
-                <div className="w-full max-w-[280px] shrink-0 aspect-[3/4] rounded-2xl bg-surface/80 border border-border overflow-hidden relative shadow-2xl group">
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent z-10 pointer-events-none" />
-                  <img 
-                    src="/images/ZannEver.png" 
-                    alt="Bendzanu Kamagifi" 
-                    className="w-full h-full object-cover grayscale hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
-                  />
-                </div>
-
-                <div className="flex flex-col justify-center flex-1">
-                  <p className="text-secondary text-base lg:text-lg leading-relaxed mb-10 max-w-2xl">
-                    Bendzanu Kamagifi — di GitHub kenal sebagai MoshiMoshh. Fokus ke web development yang cepat, clean, dan bisa diandalkan. Lewat ZannVoid Digital, gue nge-build ekosistem web modern pakai Supabase & Vercel, nyambungin multi-payment gateway lokal (Midtrans, Duitku, Paylabs), dan ngulik integrasi AI (Gemini API & OpenAI) plus bot Telegram. Soal kualitas kode, gue pakai CodeRabbit buat automated review dan GitHub Copilot buat development.
-                  </p>
-
-                  {/* Stats */}
-                  <div className="flex flex-wrap gap-4">
-                    <GlassCard className="px-6 py-4 min-w-[160px] text-center" blur={8}>
-                      <div className="text-3xl font-bold text-primary mb-1">5+</div>
-                      <div className="text-xs text-secondary uppercase tracking-wider">Years Experience</div>
-                    </GlassCard>
-                    <GlassCard className="px-6 py-4 min-w-[160px] text-center" blur={8}>
-                      <div className="text-3xl font-bold text-primary mb-1">100+</div>
-                      <div className="text-xs text-secondary uppercase tracking-wider">Projects Completed</div>
-                    </GlassCard>
+            <SectionTitle eyebrow="ABOUT ME" className="mb-12" />
+            
+            <div className="grid lg:grid-cols-12 gap-10">
+              {/* Photo Column */}
+              <div className="lg:col-span-4">
+                <div className="relative group">
+                  <div className="w-full aspect-[3/4] rounded-2xl bg-surface/80 border border-border overflow-hidden relative shadow-2xl">
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10 pointer-events-none" />
+                    <img 
+                      src="/images/ZannEver.png" 
+                      alt="Bendzanu Kamagifi" 
+                      className="w-full h-full object-cover grayscale hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                    />
                   </div>
+                  {/* Decorative accent */}
+                  <div className="absolute -bottom-3 -right-3 w-24 h-24 border border-accent-purple/20 rounded-2xl -z-10" />
                 </div>
               </div>
-            </GlassCard>
+
+              {/* Text + Stats Column */}
+              <div className="lg:col-span-8 flex flex-col justify-center">
+                <p className="text-secondary text-base lg:text-lg leading-[1.8] mb-10 max-w-2xl">
+                  Bendzanu Kamagifi — di GitHub kenal sebagai MoshiMoshh. Fokus ke web development yang cepat, clean, dan bisa diandalkan. Lewat ZannVoid Digital, gue nge-build ekosistem web modern pakai Supabase & Vercel, nyambungin multi-payment gateway lokal (Midtrans, Duitku, Paylabs), dan ngulik integrasi AI (Gemini API & OpenAI) plus bot Telegram. Soal kualitas kode, gue pakai CodeRabbit buat automated review dan GitHub Copilot buat development.
+                </p>
+
+                {/* Stats Row */}
+                <div className="grid grid-cols-3 gap-4">
+                  {STATS.map((stat, idx) => (
+                    <motion.div
+                      key={idx}
+                      initial={{ opacity: 0, y: 15 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: idx * 0.1, duration: 0.5 }}
+                    >
+                      <GlassCard className="px-5 py-5 text-center" blur={8}>
+                        <div className="text-2xl md:text-3xl font-bold gradient-text mb-1">{stat.value}</div>
+                        <div className="text-[10px] md:text-xs text-secondary/60 uppercase tracking-wider">{stat.label}</div>
+                      </GlassCard>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </RevealOnScroll>
 
           {/* Skills Panel */}
           <RevealOnScroll delay={0.2}>
             <section id="skills" className="scroll-mt-32">
-              <GlassCard className="p-6 md:p-10 lg:p-12">
-                <SectionTitle eyebrow="MY SKILLS" className="mb-10" />
-                
-                <div className="grid md:grid-cols-2 gap-x-12 gap-y-6">
-                  {SKILLS.map((skill, idx) => (
-                    <div key={skill.name} className="flex items-center gap-5 group">
+              <SectionTitle eyebrow="MY SKILLS" className="mb-12" />
+              
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {SKILLS.map((skill, idx) => (
+                  <GlassCard key={skill.name} className="p-5 group" hoverLift blur={8}>
+                    <div className="flex items-center gap-4 mb-4">
                       {/* Icon */}
-                      <div className="w-12 h-12 rounded-xl bg-surface/50 border border-white/5 flex items-center justify-center shrink-0 shadow-lg">
-                        <skill.icon className="w-5 h-5 text-secondary group-hover:text-primary transition-colors" />
+                      <div className="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center shrink-0">
+                        <skill.icon className="w-4 h-4 text-secondary group-hover:text-accent-purple transition-colors" />
                       </div>
                       
-                      {/* Progress Container */}
-                      <div className="flex-1">
-                        <div className="flex justify-between mb-2">
-                          <span className="font-medium text-primary text-sm">{skill.name}</span>
-                          <span 
-                            ref={(el) => { countersRef.current[idx] = el; }}
-                            className="text-sm font-bold text-secondary"
-                          >
-                            {skill.percentage}%
-                          </span>
-                        </div>
-                        
-                        {/* Progress Bar */}
-                        <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                          <div 
-                            className="h-full bg-gradient-to-r from-primary/40 to-primary rounded-full relative" 
-                            style={{ width: `${skill.percentage}%` }}
-                          >
-                            <div className="absolute top-0 right-0 bottom-0 w-10 bg-gradient-to-r from-transparent to-white/50" />
-                          </div>
-                        </div>
+                      <div className="flex-1 flex justify-between items-center">
+                        <span className="font-medium text-primary text-sm">{skill.name}</span>
+                        <span 
+                          ref={(el) => { countersRef.current[idx] = el; }}
+                          className="text-xs font-bold text-secondary/70 font-mono"
+                        >
+                          {skill.percentage}%
+                        </span>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </GlassCard>
+                    
+                    {/* Progress Bar */}
+                    <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                      <motion.div 
+                        className="h-full rounded-full relative"
+                        style={{ 
+                          width: `${skill.percentage}%`,
+                          background: 'linear-gradient(90deg, rgba(120,119,198,0.4), rgba(91,141,239,0.6))'
+                        }}
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${skill.percentage}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: idx * 0.05 }}
+                      >
+                        <div className="absolute top-0 right-0 bottom-0 w-8 bg-gradient-to-r from-transparent to-white/30 rounded-full" />
+                      </motion.div>
+                    </div>
+                  </GlassCard>
+                ))}
+              </div>
             </section>
           </RevealOnScroll>
           
