@@ -44,6 +44,11 @@
     background: rgba(120, 119, 198, 0.25);
     color: #fff;
   }
+
+  /* Jarak anchor ke navbar fixed, dipakai saat lenis nggak jalan (prefers-reduced-motion) */
+  section[id] {
+    scroll-margin-top: 100px;
+  }
 }
 
 /* Custom scrollbar */
@@ -99,16 +104,8 @@ html.lenis, html.lenis body {
   background-clip: text;
 }
 
-/* Noise overlay texture (subtle) */
-.noise-overlay::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.015;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
+/* Noise overlay dihapus: opacity 0.015 (praktis nggak kelihatan) tapi maksa
+   satu layer full-screen di atas semua isi, jadi tiap frame scroll ikut di-recomposite. */
 
 /* Animated gradient border */
 @keyframes borderGlow {

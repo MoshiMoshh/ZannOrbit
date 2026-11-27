@@ -11,8 +11,8 @@ export function useLenis() {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
+      // lerp saja — kalau `duration` diisi, Lenis membuang lerp dan tiap scroll dipaksa 1.2s
       lerp: 0.1,
-      duration: 1.2,
       smoothWheel: true,
     });
 
@@ -25,22 +25,24 @@ export function useLenis() {
       
       if (href?.startsWith('#') && href.length > 1) {
         e.preventDefault();
-        lenis.scrollTo(href, { offset: -100 });
+        // offset dihapus: Lenis sudah baca `scroll-margin-top` dari CSS,
+        // kalau offset -100 dipasang lagi jaraknya jadi dobel (200px)
+        lenis.scrollTo(href);
       }
     };
 
     document.addEventListener('click', handleAnchorClick);
 
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
+    // referensi yang sama dipakai add & remove, kalau tidak loop-nya nyangkut setelah remount
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
 
     gsap.ticker.lagSmoothing(0);
 
     return () => {
       lenis.destroy();
       document.removeEventListener('click', handleAnchorClick);
-      gsap.ticker.remove((time) => lenis.raf(time * 1000));
+      gsap.ticker.remove(raf);
     };
   }, []);
 }

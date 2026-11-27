@@ -5,7 +5,7 @@ import { PROJECTS } from '@/data/projects';
 import { RevealOnScroll } from '@/components/animation/RevealOnScroll';
 
 export function FeaturedProjects() {
-  const featuredProjects = PROJECTS.filter(p => p.featured).slice(0, 3);
+  const featuredProjects = PROJECTS.filter(p => p.featured).slice(0, 4);
 
   return (
     <section id="projects" className="py-28 relative">
@@ -20,7 +20,7 @@ export function FeaturedProjects() {
           />
         </RevealOnScroll>
 
-        <RevealOnScroll className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" stagger={0.12}>
+        <RevealOnScroll className="grid md:grid-cols-2 gap-6" stagger={0.12}>
           {featuredProjects.map((project, idx) => (
             <div key={idx} className="h-full">
               <ProjectCard {...project} />

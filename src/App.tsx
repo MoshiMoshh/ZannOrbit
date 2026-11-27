@@ -22,7 +22,7 @@ function App() {
       <SEO />
       <CursorProvider>
         <Cursor />
-        <div className="min-h-screen noise-overlay">
+        <div className="min-h-screen">
           <Navbar />
           
           <main>

@@ -10,6 +10,7 @@ interface ButtonProps {
   magnetic?: boolean;
   onClick?: () => void;
   href?: string;
+  download?: boolean | string;
   className?: string;
   children: ReactNode;
 }
@@ -22,6 +23,7 @@ export function Button({
   magnetic = false,
   onClick,
   href,
+  download,
   className = '',
   children,
 }: ButtonProps) {
@@ -102,6 +104,8 @@ export function Button({
       <motion.a
         ref={ref as any}
         href={href}
+        download={download}
+        onClick={onClick}
         style={motionStyle}
         className={combinedClassName}
         whileHover={magnetic ? { scale: 1.05 } : {}}

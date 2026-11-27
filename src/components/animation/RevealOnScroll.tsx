@@ -33,11 +33,10 @@ export function RevealOnScroll({
 
     const elements = containerRef.current.children;
     
-    // Set initial state
+    // Set initial state — tanpa animasi filter: blur() memaksa repaint tiap frame
     gsap.set(elements, {
       opacity: 0,
       y: prefersReducedMotion ? 0 : y,
-      filter: prefersReducedMotion ? 'none' : 'blur(8px)',
     });
 
     const ctx = gsap.context(() => {
@@ -47,7 +46,6 @@ export function RevealOnScroll({
         animation: gsap.to(elements, {
           opacity: 1,
           y: 0,
-          filter: 'blur(0px)',
           duration: prefersReducedMotion ? 0.2 : duration,
           ease: 'power3.out',
           stagger,

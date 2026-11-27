@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { TOKENS } from '@/constants/tokens';
 import { Magnetic } from '@/components/animation/Magnetic';
 import { motion, AnimatePresence } from 'framer-motion';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#home' },
@@ -24,47 +20,59 @@ export function Navbar() {
   const [activeItem, setActiveItem] = useState('Home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const handleHireClick = () => setIsMobileMenuOpen(false);
+
   useEffect(() => {
-    if (!navRef.current) return;
+    const nav = navRef.current;
+    if (!nav) return;
 
-    // Setup intersection observer for active states
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            const item = NAV_ITEMS.find((nav) => nav.href === `#${id}`);
-            if (item) setActiveItem(item.label);
-          }
-        });
-      },
-      { rootMargin: '-30% 0px -60% 0px' }
-    );
-
-    document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
+    const sections = NAV_ITEMS.map((item) => document.getElementById(item.href.slice(1)));
+    const LINE = 130; // batas deteksi di bawah navbar yang fixed (bottom navbar ~102px)
 
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        navRef.current?.classList.add('nav-scrolled');
-      } else {
-        navRef.current?.classList.remove('nav-scrolled');
+      nav.classList.toggle('nav-scrolled', window.scrollY > 50);
+
+      let current = sections[0]?.id ?? 'home';
+      for (const section of sections) {
+        if (section && section.getBoundingClientRect().top - LINE <= 0) current = section.id;
+      }
+      // 'contact' di paling bawah bisa nggak pernah lewat garis 120px kalau footer-nya pendek
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50) {
+        current = 'contact';
       }
 
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50) {
-        setActiveItem('Contact');
-      }
+      const item = NAV_ITEMS.find((navItem) => navItem.href === `#${current}`);
+      if (item) setActiveItem(item.label);
     };
 
-    // Initial check
     handleScroll();
-
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
 
     return () => {
-      observer.disconnect();
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, []);
+
+  // Drawer mobile: kunci scroll latar, tutup pakai Escape
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
 
   return (
     <>
@@ -76,18 +84,18 @@ export function Navbar() {
         className="fixed top-6 left-1/2 z-50 w-[95%] max-w-[1320px] rounded-2xl"
         style={{
           backgroundColor: `rgba(10, 10, 11, 0.6)`,
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
           border: `1px solid ${TOKENS.colors.border}`,
           transition: 'max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), padding 0.6s cubic-bezier(0.16, 1, 0.3, 1), top 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.6s cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
         <style>{`
           .nav-scrolled {
-            max-width: 720px !important;
+            max-width: 900px !important;
             background-color: rgba(10, 10, 11, 0.85) !important;
-            backdrop-filter: blur(30px) !important;
-            -webkit-backdrop-filter: blur(30px) !important;
+            backdrop-filter: blur(18px) !important;
+            -webkit-backdrop-filter: blur(18px) !important;
             top: 16px !important;
             border-radius: 9999px !important;
             padding-top: 2px !important;
@@ -111,20 +119,19 @@ export function Navbar() {
                   onClick={() => setActiveItem(item.label)}
                 >
                   <span className="relative z-10">{item.label}</span>
-                  {activeItem === item.label && (
-                    <motion.div
-                      layoutId="navbar-active-dot"
-                      className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-accent-purple rounded-full"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                    />
-                  )}
+                  <span
+                    aria-hidden
+                    className={`absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent-purple transition-opacity duration-200 ${
+                      activeItem === item.label ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
                 </a>
               </Magnetic>
             ))}
           </div>
 
           <div className="hidden sm:block">
-            <Button variant="primary" size="sm" icon={ArrowUpRight} magnetic>
+            <Button variant="primary" size="sm" icon={ArrowUpRight} magnetic href="#contact" className="whitespace-nowrap">
               HIRE ME
             </Button>
           </div>
@@ -133,7 +140,9 @@ export function Navbar() {
           <button
             className="lg:hidden p-2 text-secondary hover:text-primary transition-colors"
             onClick={() => setIsMobileMenuOpen(true)}
-            aria-label="Open mobile menu"
+            aria-label="Buka menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             <Menu size={22} />
           </button>
@@ -159,6 +168,10 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu navigasi"
               className="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-background/98 backdrop-blur-xl border-l border-white/5 z-[100] p-8 flex flex-col lg:hidden"
             >
               <div className="flex justify-between items-center mb-12">
@@ -166,7 +179,7 @@ export function Navbar() {
                 <button
                   className="p-2 text-secondary hover:text-primary transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  aria-label="Close mobile menu"
+                  aria-label="Tutup menu"
                 >
                   <X size={22} />
                 </button>
@@ -194,7 +207,7 @@ export function Navbar() {
               </div>
 
               <div className="mt-auto pb-4">
-                 <Button variant="primary" className="w-full justify-center" icon={ArrowUpRight}>
+                 <Button variant="primary" className="w-full justify-center" icon={ArrowUpRight} href="#contact" onClick={handleHireClick}>
                    Hire Me
                  </Button>
               </div>

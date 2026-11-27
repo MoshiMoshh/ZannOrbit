@@ -16,7 +16,7 @@ export function Experience() {
 
         {EXPERIENCES.length === 0 ? (
           <RevealOnScroll delay={0.2}>
-            <GlassCard className="p-12 text-center" blur={15}>
+            <GlassCard className="p-12 text-center">
               <div className="text-secondary/50 font-mono mb-4 text-4xl">{`{...}`}</div>
               <h3 className="text-xl font-bold text-primary mb-2">Segera Hadir</h3>
               <p className="text-secondary">Section ini lagi diupdate dengan data yang valid.</p>

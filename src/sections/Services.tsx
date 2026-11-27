@@ -19,7 +19,7 @@ export function Services() {
 
         <RevealOnScroll className="grid md:grid-cols-2 lg:grid-cols-3 gap-5" stagger={0.1}>
           {SERVICES.map((service, idx) => (
-            <GlassCard key={idx} className="p-7 h-full flex flex-col group" hoverLift blur={10}>
+            <GlassCard key={idx} className="p-7 h-full flex flex-col group" hoverLift>
               {/* Number Index */}
               <div className="flex items-center justify-between mb-6">
                 <div className="w-11 h-11 rounded-xl bg-accent-purple/[0.08] border border-accent-purple/10 flex items-center justify-center transition-colors group-hover:bg-accent-purple/[0.15] group-hover:border-accent-purple/20">

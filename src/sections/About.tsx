@@ -65,7 +65,7 @@ export function About() {
                   <div className="w-full aspect-[3/4] rounded-2xl bg-surface/80 border border-border overflow-hidden relative shadow-2xl">
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10 pointer-events-none" />
                     <img 
-                      src="/images/ZannEver.png" 
+                      src="/images/zann-portrait.jpg" 
                       alt="Bendzanu Kamagifi" 
                       className="w-full h-full object-cover grayscale hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                     />
@@ -78,7 +78,7 @@ export function About() {
               {/* Text + Stats Column */}
               <div className="lg:col-span-8 flex flex-col justify-center">
                 <p className="text-secondary text-base lg:text-lg leading-[1.8] mb-10 max-w-2xl">
-                  Bendzanu Kamagifi — di GitHub kenal sebagai MoshiMoshh. Fokus ke web development yang cepat, clean, dan bisa diandalkan. Lewat ZannVoid Digital, gue nge-build ekosistem web modern pakai Supabase & Vercel, nyambungin multi-payment gateway lokal (Midtrans, Duitku, Paylabs), dan ngulik integrasi AI (Gemini API & OpenAI) plus bot Telegram. Soal kualitas kode, gue pakai CodeRabbit buat automated review dan GitHub Copilot buat development.
+                  Bendzanu Kamagifi — pengembang perangkat lunak dan administrator server dari SMKS Bhakti Insani Bogor (XI PPLG) yang berfokus pada efisiensi sistem dan automasi. Core expertise saya mencakup backend development (Node.js, Laravel, Python) serta manajemen infrastruktur server (Linux, Windows RDP, DNS Cloudflare, dan SOCKS5 Proxies). Saya tidak sekadar menulis kode untuk aplikasi CRUD; saya mengeksplorasi automasi tingkat lanjut, mulai dari skrip bot kompleks (whiskeysockets/baileys), mobile UI automation, hingga integrasi autonomous AI agents ke dalam workflow sistem. Dengan jam terbang dalam mengelola database (MySQL, MongoDB, Supabase) dan infrastruktur ZannVoid Digital, saya menargetkan peluang Praktik Kerja Lapangan (PKL) kedepannya untuk membawa insting engineering ini ke ekosistem kerja profesional.
                 </p>
 
                 {/* Stats Row */}
@@ -91,7 +91,7 @@ export function About() {
                       viewport={{ once: true }}
                       transition={{ delay: idx * 0.1, duration: 0.5 }}
                     >
-                      <GlassCard className="px-5 py-5 text-center" blur={8}>
+                      <GlassCard className="px-5 py-5 text-center">
                         <div className="text-2xl md:text-3xl font-bold gradient-text mb-1">{stat.value}</div>
                         <div className="text-[10px] md:text-xs text-secondary/60 uppercase tracking-wider">{stat.label}</div>
                       </GlassCard>
@@ -102,14 +102,15 @@ export function About() {
             </div>
           </RevealOnScroll>
 
-          {/* Skills Panel */}
-          <RevealOnScroll delay={0.2}>
-            <section id="skills" className="scroll-mt-32">
+          {/* Skills Panel — section#skills di luar RevealOnScroll: transform reveal
+              bikin posisinya bergeser 40px saat diukur, jadi anchor-nya meleset */}
+          <section id="skills">
+            <RevealOnScroll delay={0.2}>
               <SectionTitle eyebrow="MY SKILLS" className="mb-12" />
               
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {SKILLS.map((skill, idx) => (
-                  <GlassCard key={skill.name} className="p-5 group" hoverLift blur={8}>
+                  <GlassCard key={skill.name} className="p-5 group" hoverLift>
                     <div className="flex items-center gap-4 mb-4">
                       {/* Icon */}
                       <div className="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center shrink-0">
@@ -146,8 +147,8 @@ export function About() {
                   </GlassCard>
                 ))}
               </div>
-            </section>
-          </RevealOnScroll>
+            </RevealOnScroll>
+          </section>
           
         </div>
       </Container>

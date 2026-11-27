@@ -53,15 +53,20 @@ export function ProjectCard({
           <div className="p-5 pb-3 flex-1">
             <div className="flex items-start justify-between mb-3">
               <Tag label={category} />
-              <a 
-                href={liveUrl || '#'} 
-                className="w-8 h-8 rounded-full bg-white/5 border border-border flex items-center justify-center text-secondary hover:text-primary hover:bg-white/10 transition-colors"
-              >
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              {liveUrl && (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Buka ${title}`}
+                  className="w-8 h-8 rounded-full bg-white/5 border border-border flex items-center justify-center text-secondary hover:text-primary hover:bg-white/10 transition-colors"
+                >
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
             </div>
             <h3 className="text-lg font-bold text-primary mb-2">{title}</h3>
-            <p className="text-secondary text-sm leading-relaxed">
+                        <p className="text-secondary text-sm leading-relaxed">
               {description}
             </p>
           </div>

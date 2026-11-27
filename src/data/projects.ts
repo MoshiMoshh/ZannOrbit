@@ -11,6 +11,14 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    title: "ZannActivator",
+    category: "DESKTOP APP",
+    description: "Panel native buat aktivasi Windows dan Office — Online KMS 180 hari plus opsi permanen, cek status lisensi, perbaikan DISM/SFC, dan pembersihan sisa aktivasi. Semua proses jalan di dalam window, tanpa jendela hitam.",
+    image: "/images/zannactivator.jpg",
+    techStack: ["C#", ".NET WinForms", "PowerShell", "Windows"],
+    featured: true
+  },
+  {
     title: "ZannOutDoor & KedaiArya",
     category: "WEB APP",
     description: "Website bisnis dan katalog produk outdoor gear plus kedai. Checkout langsung nyambung ke payment gateway, responsif di semua device.",

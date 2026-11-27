@@ -27,26 +27,36 @@ const TECH_ICONS = [
   { name: 'Next.js', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', invert: true },
 ];
 
-export function Hero() {
-  const { setVariant } = useCursor();
-  const headingRef = useRef<HTMLHeadingElement>(null);
+const STACK = ['Node.js', 'Laravel', 'Python', 'MySQL', 'MongoDB', 'Supabase', 'Linux', 'Cloudflare'];
+
+const LEAD_TEXT = "Fullstack & Infrastructur, Ngerjain logic backend, ngatur server, install OS dan eksperimen dengan AI agents.";
+
+// Dipisah jadi komponen sendiri: efek ketik ini update state 25x/detik, dan kalau
+// statenya di Hero, seluruh subtree Hero ikut di-render ulang tiap huruf.
+function TypedLead() {
   const [typedText, setTypedText] = useState('');
-  const fullText = "Fullstack dev — bikin web cepat, automasi payment gateway, dan integrasi AI.";
 
   useEffect(() => {
-    let currentText = '';
     let i = 0;
     const interval = setInterval(() => {
-      if (i < fullText.length) {
-        currentText += fullText.charAt(i);
-        setTypedText(currentText);
-        i++;
-      } else {
-        clearInterval(interval);
-      }
+      i++;
+      setTypedText(LEAD_TEXT.slice(0, i));
+      if (i >= LEAD_TEXT.length) clearInterval(interval);
     }, 40);
     return () => clearInterval(interval);
-  }, [fullText]);
+  }, []);
+
+  return (
+    <p className="text-secondary/80 text-base max-w-[420px] mt-4 leading-relaxed min-h-[104px]">
+      {typedText}
+      <span className="inline-block w-[2px] h-5 ml-0.5 bg-accent-purple animate-pulse align-middle" />
+    </p>
+  );
+}
+
+export function Hero() {
+  const { setVariant } = useCursor();
+  const headingRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!headingRef.current) return;
@@ -75,25 +85,16 @@ export function Hero() {
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 dot-pattern opacity-50 pointer-events-none" />
       
-      {/* Animated Background Orbs */}
-      <motion.div 
-        animate={{ scale: [1, 1.2, 1], opacity: [0.08, 0.15, 0.08] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-20 -right-20 w-[600px] h-[600px] bg-accent-purple/20 rounded-full blur-[150px] -z-10 pointer-events-none" 
-      />
-      <motion.div 
-        animate={{ scale: [1, 1.3, 1], opacity: [0.05, 0.12, 0.05] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        className="absolute -bottom-20 -left-20 w-[500px] h-[500px] bg-accent-blue/15 rounded-full blur-[150px] -z-10 pointer-events-none" 
-      />
+      {/* Background glow statis — gradient, bukan blur(150px) yang di-repaint tiap frame */}
+      <div className="absolute -top-20 -right-20 w-[600px] h-[600px] -z-10 pointer-events-none bg-[radial-gradient(circle,rgba(120,119,198,0.20),transparent_70%)]" />
+      <div className="absolute -bottom-20 -left-20 w-[500px] h-[500px] -z-10 pointer-events-none bg-[radial-gradient(circle,rgba(91,141,239,0.16),transparent_70%)]" />
 
       {/* Social Rail - Apple visionOS Style Glass */}
       <div className="hidden xl:flex fixed left-8 top-1/2 -translate-y-1/2 flex-col gap-6 z-40">
         <GlassCard 
           border={false}
           className="p-3 flex flex-col gap-2 !rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_0_0_1px_rgba(255,255,255,0.05),inset_0_1px_1px_rgba(255,255,255,0.1)] bg-white/[0.03] backdrop-saturate-150" 
-          opacity={0} 
-          blur={48}
+          opacity={0}
         >
           {SOCIAL_LINKS.map((link, idx) => (
             <a
@@ -130,11 +131,10 @@ export function Hero() {
               <span className="text-xs font-medium text-secondary tracking-wide">Available for new projects</span>
             </motion.div>
 
-            <h1 
-              ref={headingRef}
-              className="text-5xl md:text-6xl lg:text-[80px] font-bold leading-[1.05] tracking-tight"
-            >
-              <span className="block text-primary">Hi, I'm</span>
+            <h1 className="text-5xl md:text-6xl lg:text-[80px] font-bold leading-[1.05] tracking-tight">
+              {/* SplitType cuma di baris pertama: gradient-text pakai background-clip,
+                  dan begitu huruf "Zann." dipecah jadi <div>, isinya jadi transparan alias hilang */}
+              <span ref={headingRef} className="block text-primary">Hi, I'm</span>
               <span className="block gradient-text">Zann.</span>
             </h1>
 
@@ -142,9 +142,9 @@ export function Hero() {
               <h2 className="text-lg md:text-xl font-medium text-secondary">
                 Fullstack Developer <span className="text-white/20 mx-2">·</span> <span className="text-secondary/80">ZannVoid Digital</span>
               </h2>
-              <p className="text-secondary/80 text-base max-w-[420px] mt-4 leading-relaxed min-h-[72px]">
-                {typedText}
-                <span className="inline-block w-[2px] h-5 ml-0.5 bg-accent-purple animate-pulse align-middle" />
+              <TypedLead />
+              <p className="text-[11px] md:text-xs text-secondary/60 mt-4 tracking-wide leading-relaxed max-w-[420px]">
+                {STACK.join(' · ')}
               </p>
             </RevealOnScroll>
 
@@ -152,7 +152,7 @@ export function Hero() {
               <Button variant="primary" icon={ArrowUpRight} magnetic>
                 View My Work
               </Button>
-              <Button variant="outline" icon={Download} href="/cv/CV_Bendzanu_Kamagifi.pdf" magnetic>
+              <Button variant="outline" icon={Download} href="/cv/CV_Bendzanu_Kamagifi.pdf" download="CV_Bendzanu_Kamagifi.pdf" magnetic>
                 Download CV
               </Button>
             </RevealOnScroll>
@@ -165,7 +165,7 @@ export function Hero() {
               {/* Top Row: Statement Card + Available Badge */}
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-5">
                 {/* Statement Card */}
-                <GlassCard className="sm:col-span-3 p-7 flex flex-col justify-center" opacity={0.03} blur={16}>
+                <GlassCard className="sm:col-span-3 p-7 flex flex-col justify-center" opacity={0.03}>
                   <h3 className="text-xl md:text-2xl text-secondary leading-relaxed">
                     Building digital<br/>
                     experiences with<br/>
@@ -180,7 +180,7 @@ export function Hero() {
                   animate={{ y: [0, -6, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <GlassCard className="p-6 h-full flex flex-col justify-between" opacity={0.04} blur={16}>
+                  <GlassCard className="p-6 h-full flex flex-col justify-between" opacity={0.04}>
                     <div className="w-10 h-10 rounded-xl bg-accent-purple/10 border border-accent-purple/20 flex items-center justify-center mb-4">
                       <Sparkles className="w-5 h-5 text-accent-purple" />
                     </div>
@@ -200,7 +200,7 @@ export function Hero() {
                   animate={{ y: ["0%", "-1%", "0%"] }}
                   transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <GlassCard className="rounded-xl overflow-hidden shadow-2xl" opacity={0.04} blur={20}>
+                  <GlassCard className="rounded-xl overflow-hidden shadow-2xl" opacity={0.04}>
                     {/* Window Chrome */}
                     <div className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.02] border-b border-white/5">
                       <div className="flex gap-1.5">
@@ -236,7 +236,7 @@ export function Hero() {
                 </motion.div>
 
                 {/* Tech Stack Card */}
-                <GlassCard className="sm:col-span-2 p-5" opacity={0.03} blur={12}>
+                <GlassCard className="sm:col-span-2 p-5" opacity={0.03}>
                   <div className="text-[9px] font-bold tracking-[0.15em] text-secondary/60 uppercase mb-4">
                     Tech Stack
                   </div>

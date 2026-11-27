@@ -3,7 +3,6 @@ import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
 import { TOKENS } from '@/constants/tokens';
 
 interface GlassCardProps {
-  blur?: number;
   opacity?: number;
   border?: boolean;
   hoverLift?: boolean;
@@ -13,7 +12,6 @@ interface GlassCardProps {
 }
 
 export function GlassCard({
-  blur = 25,
   opacity = 0.05,
   border = true,
   hoverLift = false,
@@ -44,9 +42,9 @@ export function GlassCard({
       onMouseMove={handleMouseMove}
       className={`relative overflow-hidden group ${className}`}
       style={{
+        // backdrop-filter dibuang: latarnya warna rata, blur-nya nggak kelihatan,
+        // tapi biayanya dihitung ulang tiap frame scroll
         backgroundColor: `rgba(255, 255, 255, ${opacity})`,
-        backdropFilter: `blur(${blur}px)`,
-        WebkitBackdropFilter: `blur(${blur}px)`,
         border: border ? `1px solid ${TOKENS.colors.border}` : 'none',
         borderRadius: `${TOKENS.radius.default}px`,
       }}
