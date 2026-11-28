@@ -4,6 +4,7 @@ import { useLenis } from './hooks/useLenis'
 import { Cursor } from './components/cursor/Cursor'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
+import { OrbitBackground } from './components/layout/OrbitBackground'
 import { SEO } from './components/layout/SEO'
 import { Hero } from './sections/Hero'
 import { About } from './sections/About'
@@ -22,7 +23,8 @@ function App() {
       <SEO />
       <CursorProvider>
         <Cursor />
-        <div className="min-h-screen">
+        <OrbitBackground />
+        <div className="min-h-screen relative">
           <Navbar />
           
           <main>

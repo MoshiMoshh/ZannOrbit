@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import SplitType from 'split-type';
-import { ArrowUpRight, Download, Globe, Briefcase, Camera, Mail, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Download, Globe, Briefcase, Camera, Mail } from 'lucide-react';
+import { waapi } from 'animejs/waapi';
+import { stagger } from 'animejs/utils';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { RevealOnScroll } from '@/components/animation/RevealOnScroll';
 import { useCursor } from '@/context/CursorContext';
-import { motion } from 'framer-motion';
 
 const SOCIAL_LINKS = [
   { icon: Globe, href: 'https://github.com/MoshiMoshh', label: 'GitHub' },
@@ -22,17 +21,16 @@ const TECH_ICONS = [
   { name: 'JavaScript', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
   { name: 'TypeScript', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
   { name: 'PHP', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
-  { name: 'Laravel', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-plain.svg', isRed: true },
+  { name: 'Laravel', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg' },
   { name: 'React', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name: 'Next.js', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', invert: true },
+  { name: 'Next.js', url: 'https://cdn.simpleicons.org/nextdotjs/ffffff' },
 ];
 
 const STACK = ['Node.js', 'Laravel', 'Python', 'MySQL', 'MongoDB', 'Supabase', 'Linux', 'Cloudflare'];
 
-const LEAD_TEXT = "Fullstack & Infrastructur, Ngerjain logic backend, ngatur server, install OS dan eksperimen dengan AI agents.";
+const LEAD_TEXT =
+  'Fullstack & Infrastructur, Ngerjain logic backend, ngatur server, install OS dan eksperimen dengan AI agents.';
 
-// Dipisah jadi komponen sendiri: efek ketik ini update state 25x/detik, dan kalau
-// statenya di Hero, seluruh subtree Hero ikut di-render ulang tiap huruf.
 function TypedLead() {
   const [typedText, setTypedText] = useState('');
 
@@ -42,58 +40,100 @@ function TypedLead() {
       i++;
       setTypedText(LEAD_TEXT.slice(0, i));
       if (i >= LEAD_TEXT.length) clearInterval(interval);
-    }, 40);
+    }, 34);
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <p className="text-secondary/80 text-base max-w-[420px] mt-4 leading-relaxed min-h-[104px]">
+    <p className="text-secondary text-base max-w-[420px] mt-4 leading-relaxed min-h-[104px]">
       {typedText}
-      <span className="inline-block w-[2px] h-5 ml-0.5 bg-accent-purple animate-pulse align-middle" />
+      <span className="inline-block w-[2px] h-5 ml-0.5 bg-amber-400 animate-pulse align-middle" />
     </p>
   );
 }
 
 export function Hero() {
   const { setVariant } = useCursor();
-  const headingRef = useRef<HTMLSpanElement>(null);
+  const headingWrapRef = useRef<HTMLHeadingElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!headingRef.current) return;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Curtain mask reveal baris demi baris untuk H1 Hero
+    if (headingWrapRef.current) {
+      const lines = headingWrapRef.current.querySelectorAll<HTMLElement>('[data-hero-line]');
+      if (lines.length > 0) {
+        const hAnim = waapi.animate(lines, {
+          opacity: [0, 1],
+          clipPath: ['inset(0% 0% 100% 0%)', 'inset(0% 0% 0% 0%)'],
+          translate: ['0 28px', '0 0px'],
+          duration: 820,
+          delay: stagger(140, { start: 120 }),
+          ease: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          persist: false,
+        });
+        hAnim.then(() => {
+          hAnim.cancel();
+          lines.forEach((el) => {
+            el.style.opacity = '';
+            el.style.clipPath = '';
+            el.style.translate = '';
+          });
+        });
+      }
+    }
 
-    if (!prefersReducedMotion) {
-      const split = new SplitType(headingRef.current, { types: 'chars,words' });
-      
-      gsap.from(split.chars, {
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        stagger: 0.02,
-        ease: 'power2.out',
-        delay: 0.2
-      });
+    // Stagger baris kode zann.config.ts & ikon stack harian di panel kanan
+    if (panelRef.current) {
+      const codeLines = panelRef.current.querySelectorAll<HTMLElement>('[data-code-line]');
+      const stackChips = panelRef.current.querySelectorAll<HTMLElement>('[data-stack-chip]');
 
-      return () => {
-        split.revert();
-      };
+      if (codeLines.length > 0) {
+        const cAnim = waapi.animate(codeLines, {
+          opacity: [0, 1],
+          translate: ['-14px 0', '0px 0'],
+          duration: 520,
+          delay: stagger(65, { start: 320 }),
+          ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          persist: false,
+        });
+        cAnim.then(() => {
+          cAnim.cancel();
+          codeLines.forEach((el) => {
+            el.style.opacity = '';
+            el.style.translate = '';
+          });
+        });
+      }
+
+      if (stackChips.length > 0) {
+        const sAnim = waapi.animate(stackChips, {
+          opacity: [0, 1],
+          scale: [0.78, 1],
+          translate: ['0 10px', '0 0px'],
+          duration: 480,
+          delay: stagger(45, { start: 520 }),
+          ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          persist: false,
+        });
+        sAnim.then(() => {
+          sAnim.cancel();
+          stackChips.forEach((el) => {
+            el.style.opacity = '';
+            el.style.scale = '';
+            el.style.translate = '';
+          });
+        });
+      }
     }
   }, []);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
-      {/* Background Grid Pattern */}
-      <div className="absolute inset-0 dot-pattern opacity-50 pointer-events-none" />
-      
-      {/* Background glow statis — gradient, bukan blur(150px) yang di-repaint tiap frame */}
-      <div className="absolute -top-20 -right-20 w-[600px] h-[600px] -z-10 pointer-events-none bg-[radial-gradient(circle,rgba(120,119,198,0.20),transparent_70%)]" />
-      <div className="absolute -bottom-20 -left-20 w-[500px] h-[500px] -z-10 pointer-events-none bg-[radial-gradient(circle,rgba(91,141,239,0.16),transparent_70%)]" />
-
-      {/* Social Rail - Apple visionOS Style Glass */}
+      {/* Social Rail Desktop */}
       <div className="hidden xl:flex fixed left-8 top-1/2 -translate-y-1/2 flex-col gap-6 z-40">
-        <GlassCard 
+        <GlassCard
           border={false}
-          className="p-3 flex flex-col gap-2 !rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_0_0_1px_rgba(255,255,255,0.05),inset_0_1px_1px_rgba(255,255,255,0.1)] bg-white/[0.03] backdrop-saturate-150" 
+          className="p-3 flex flex-col gap-2 !rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_0_0_1px_rgba(255,255,255,0.06)] bg-white/[0.03]"
           opacity={0}
         >
           {SOCIAL_LINKS.map((link, idx) => (
@@ -101,11 +141,11 @@ export function Hero() {
               key={idx}
               href={link.href}
               aria-label={link.label}
-              className="w-10 h-10 relative z-10 flex items-center justify-center rounded-full text-secondary hover:text-primary transition-all duration-300 hover:bg-white/10 group"
+              className="w-10 h-10 relative z-10 flex items-center justify-center rounded-full text-secondary hover:text-primary transition-colors duration-200 hover:bg-white/10 group"
               onMouseEnter={() => setVariant('hover')}
               onMouseLeave={() => setVariant('default')}
             >
-              <link.icon className="w-[18px] h-[18px] transition-transform duration-300 group-hover:scale-110" strokeWidth={1.5} />
+              <link.icon className="w-[18px] h-[18px] transition-transform duration-200 group-hover:scale-110" strokeWidth={1.5} />
             </a>
           ))}
         </GlassCard>
@@ -113,170 +153,134 @@ export function Hero() {
 
       <Container className="max-w-[1400px]">
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-10 items-center">
-          
           {/* Left Column — Hero Text */}
-          <div className="flex flex-col gap-8 lg:col-span-5 lg:pl-12 xl:pl-16">
-            
-            {/* Status Badge */}
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="flex items-center gap-2.5 w-fit"
+          <div className="flex flex-col gap-8 lg:col-span-5 lg:pl-12 xl:pl-16 min-w-0">
+            <h1
+              ref={headingWrapRef}
+              className="font-display font-normal text-5xl md:text-6xl lg:text-[84px] leading-[1.08] tracking-normal"
             >
-              <div className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </div>
-              <span className="text-xs font-medium text-secondary tracking-wide">Available for new projects</span>
-            </motion.div>
-
-            <h1 className="text-5xl md:text-6xl lg:text-[80px] font-bold leading-[1.05] tracking-tight">
-              {/* SplitType cuma di baris pertama: gradient-text pakai background-clip,
-                  dan begitu huruf "Zann." dipecah jadi <div>, isinya jadi transparan alias hilang */}
-              <span ref={headingRef} className="block text-primary">Hi, I'm</span>
-              <span className="block gradient-text">Zann.</span>
+              <span data-hero-line className="block text-primary">
+                Hi, I'm
+              </span>
+              <span data-hero-line className="block gradient-text">
+                Zann.
+              </span>
             </h1>
 
-            <RevealOnScroll delay={0.4}>
+            <RevealOnScroll variant="fade-up" delay={0.28}>
               <h2 className="text-lg md:text-xl font-medium text-secondary">
-                Fullstack Developer <span className="text-white/20 mx-2">·</span> <span className="text-secondary/80">ZannVoid Digital</span>
+                Fullstack Developer <span className="text-white/25 mx-2">·</span>{' '}
+                <span className="text-primary/85">ZannVoid Digital</span>
               </h2>
               <TypedLead />
-              <p className="text-[11px] md:text-xs text-secondary/60 mt-4 tracking-wide leading-relaxed max-w-[420px]">
+              <p className="text-xs text-secondary mt-4 tracking-wide leading-relaxed max-w-[420px]">
                 {STACK.join(' · ')}
               </p>
             </RevealOnScroll>
 
-            <RevealOnScroll delay={0.5} className="flex flex-wrap items-center gap-4 mt-1">
-              <Button variant="primary" icon={ArrowUpRight} magnetic>
+            <RevealOnScroll variant="scale-up" delay={0.38} stagger={0.1} className="flex flex-wrap items-center gap-4 mt-1">
+              <Button variant="primary" icon={ArrowUpRight} href="#projects" magnetic>
                 View My Work
               </Button>
-              <Button variant="outline" icon={Download} href="/cv/CV_Bendzanu_Kamagifi.pdf" download="CV_Bendzanu_Kamagifi.pdf" magnetic>
+              <Button
+                variant="outline"
+                icon={Download}
+                href="/cv/CV_Bendzanu_Kamagifi.pdf"
+                download="CV_Bendzanu_Kamagifi.pdf"
+                magnetic
+              >
                 Download CV
               </Button>
             </RevealOnScroll>
           </div>
 
-          {/* Right Column — Bento-style Cards */}
-          <div className="relative lg:col-span-7 flex flex-col gap-5 mt-8 lg:mt-0 w-full">
-            <RevealOnScroll y={30} duration={0.8} className="w-full flex flex-col gap-5">
-              
-              {/* Top Row: Statement Card + Available Badge */}
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-5">
-                {/* Statement Card */}
-                <GlassCard className="sm:col-span-3 p-7 flex flex-col justify-center" opacity={0.03}>
-                  <h3 className="text-xl md:text-2xl text-secondary leading-relaxed">
-                    Building digital<br/>
-                    experiences with<br/>
-                    <span className="font-bold text-primary">clean code</span> and<br/>
-                    <span className="font-bold gradient-text">great design.</span>
-                  </h3>
-                </GlassCard>
-
-                {/* Available Badge Card */}
-                <motion.div 
-                  className="sm:col-span-2"
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <GlassCard className="p-6 h-full flex flex-col justify-between" opacity={0.04}>
-                    <div className="w-10 h-10 rounded-xl bg-accent-purple/10 border border-accent-purple/20 flex items-center justify-center mb-4">
-                      <Sparkles className="w-5 h-5 text-accent-purple" />
+          {/* Right Column: satu panel profil (statement, status, config, stack) */}
+          <div ref={panelRef} className="relative lg:col-span-7 mt-8 lg:mt-0 w-full min-w-0">
+            <RevealOnScroll variant="scale-up" duration={0.75} className="w-full">
+              <div className="rounded-[20px] border border-border bg-surface/55 overflow-hidden">
+                {/* Baris 1: statement + status */}
+                <div className="grid grid-cols-1 sm:grid-cols-[1fr_minmax(0,220px)]">
+                  <div className="p-7 md:p-9">
+                    <p className="text-xs font-medium text-secondary mb-5">Pendekatan</p>
+                    <h3 className="text-2xl md:text-[28px] text-secondary leading-snug">
+                      Building digital experiences with{' '}
+                      <span className="font-semibold text-primary">clean code</span> and{' '}
+                      <span className="font-semibold text-primary underline decoration-amber-400/70 decoration-2 underline-offset-[6px]">
+                        great design.
+                      </span>
+                    </h3>
+                  </div>
+                  <dl className="border-t sm:border-t-0 sm:border-l border-border p-7 flex flex-col gap-5 text-sm">
+                    <div>
+                      <dt className="text-xs text-secondary mb-1">Status</dt>
+                      <dd className="font-semibold text-primary">Open to collaborate</dd>
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-primary mb-2 leading-tight">Open to<br/>Collaborate</div>
-                      <div className="text-xs text-secondary/70">Freelance & Full-time</div>
+                      <dt className="text-xs text-secondary mb-1">Tipe kerja</dt>
+                      <dd className="text-primary">Freelance &amp; full-time</dd>
                     </div>
-                  </GlassCard>
-                </motion.div>
-              </div>
+                    <div>
+                      <dt className="text-xs text-secondary mb-1">Basis</dt>
+                      <dd className="text-primary">Indonesia</dd>
+                    </div>
+                  </dl>
+                </div>
 
-              {/* Bottom Row: Code Editor + Tech Stack */}
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-5">
-                {/* Code Editor Card */}
-                <motion.div 
-                  className="sm:col-span-3"
-                  animate={{ y: ["0%", "-1%", "0%"] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <GlassCard className="rounded-xl overflow-hidden shadow-2xl" opacity={0.04}>
-                    {/* Window Chrome */}
-                    <div className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.02] border-b border-white/5">
-                      <div className="flex gap-1.5">
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-                      </div>
-                      <div className="flex-1 text-center">
-                        <span className="text-[10px] text-secondary/40 font-mono">Home.tsx</span>
-                      </div>
+                {/* Baris 2: file config berisi data asli */}
+                <figure className="border-t border-border">
+                  <figcaption className="flex items-center justify-between px-5 py-2.5 border-b border-border text-xs text-secondary font-mono">
+                    <span>zann.config.ts</span>
+                    <span>TypeScript</span>
+                  </figcaption>
+                  <div className="p-5 font-mono text-[12px] md:text-[13px] leading-[1.85] text-secondary overflow-x-auto bg-background/65 whitespace-pre">
+                    <div data-code-line>
+                      <span className="text-purple-300">export const</span>{' '}
+                      <span className="text-amber-300">zann</span> = {'{'}
                     </div>
-                    {/* Code Content */}
-                    <div className="p-4 font-mono text-[11px] leading-[1.9] bg-[#0A0A0A]/60 text-secondary/80 overflow-x-auto">
-                      <div className="flex min-w-max">
-                        <div className="text-secondary/30 text-right pr-4 select-none flex flex-col gap-0.5">
-                          {[...Array(10)].map((_, i) => <span key={i}>{i+1}</span>)}
-                        </div>
-                        <div className="flex flex-col gap-0.5">
-                          <div><span className="text-purple-400">import</span> React <span className="text-purple-400">from</span> <span className="text-green-400">'react'</span>;</div>
-                          <div><span className="text-purple-400">import</span> {'{'} <span className="text-blue-400">motion</span> {'}'} <span className="text-purple-400">from</span> <span className="text-green-400">'framer-motion'</span>;</div>
-                          <br/>
-                          <div><span className="text-purple-400">const</span> <span className="text-blue-400">Home</span> = () {`=>`} {'{'}</div>
-                          <div className="pl-4"><span className="text-purple-400">return</span> (</div>
-                          <div className="pl-8"><span className="text-secondary">{'<'}</span><span className="text-blue-400">motion.div</span></div>
-                          <div className="pl-12">animate<span className="text-secondary">{`={{ opacity: 1 }}`}</span></div>
-                          <div className="pl-8"><span className="text-secondary">{'>'}</span></div>
-                          <div className="pl-12 text-accent-purple">Hello, World.</div>
-                          <div><span className="text-purple-400">export default</span> <span className="text-blue-400">Home</span>;</div>
-                        </div>
-                      </div>
+                    <div data-code-line>
+                      {'  '}role: <span className="text-emerald-300">{"'Fullstack Developer'"}</span>,
                     </div>
-                  </GlassCard>
-                </motion.div>
-
-                {/* Tech Stack Card */}
-                <GlassCard className="sm:col-span-2 p-5" opacity={0.03}>
-                  <div className="text-[9px] font-bold tracking-[0.15em] text-secondary/60 uppercase mb-4">
-                    Tech Stack
+                    <div data-code-line>
+                      {'  '}studio: <span className="text-emerald-300">{"'ZannVoid Digital'"}</span>,
+                    </div>
+                    <div data-code-line>
+                      {'  '}focus: [<span className="text-emerald-300">{"'backend'"}</span>,{' '}
+                      <span className="text-emerald-300">{"'server'"}</span>,{' '}
+                      <span className="text-emerald-300">{"'automation'"}</span>],
+                    </div>
+                    <div data-code-line>
+                      {'  '}status: <span className="text-emerald-300">{"'open to collaborate'"}</span>,
+                    </div>
+                    <div data-code-line>{'};'}</div>
                   </div>
-                  <div className="grid grid-cols-4 gap-x-2 gap-y-3">
+                </figure>
+
+                {/* Baris 3: stack harian */}
+                <div className="border-t border-border px-5 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
+                  <p className="text-xs text-secondary shrink-0 sm:w-24">Stack harian</p>
+                  <ul className="grid grid-cols-4 sm:flex sm:flex-wrap gap-x-5 gap-y-3">
                     {TECH_ICONS.map((tech) => (
-                      <div key={tech.name} className="flex flex-col items-center gap-1.5 group cursor-default">
-                        <div className="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center transition-all duration-300 group-hover:bg-white/[0.06] group-hover:scale-110 group-hover:border-white/10">
-                          <img 
-                            src={tech.url} 
-                            alt={tech.name} 
-                            className={`w-5 h-5 object-contain ${tech.invert ? 'brightness-0 invert opacity-70' : ''} ${tech.isRed ? 'brightness-0 invert sepia saturate-[5000%] hue-rotate-[-20deg]' : ''}`} 
-                          />
-                        </div>
-                        <span className="text-[8px] text-secondary/50 font-medium group-hover:text-secondary transition-colors">{tech.name}</span>
-                      </div>
+                      <li
+                        key={tech.name}
+                        data-stack-chip
+                        className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2"
+                      >
+                        <img
+                          src={tech.url}
+                          alt=""
+                          width={20}
+                          height={20}
+                          className="w-5 h-5 object-contain"
+                        />
+                        <span className="text-[11px] sm:text-xs text-secondary">{tech.name}</span>
+                      </li>
                     ))}
-                  </div>
-                </GlassCard>
+                  </ul>
+                </div>
               </div>
-
             </RevealOnScroll>
           </div>
         </div>
-
-        {/* Scroll Indicator */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.3 }}
-          transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="text-[9px] uppercase tracking-[0.25em] text-secondary font-medium">Scroll</span>
-          <div className="w-5 h-8 rounded-full border border-white/10 flex items-start justify-center pt-1.5">
-            <motion.div 
-              animate={{ y: [0, 8, 0], opacity: [1, 0, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="w-1 h-1 rounded-full bg-white/40"
-            />
-          </div>
-        </motion.div>
       </Container>
     </section>
   );

@@ -1,93 +1,103 @@
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { useCursor } from '@/context/CursorContext';
 
+/**
+ * Custom cursor ringan tanpa mix-blend-mode: difference dan tanpa loop RAF terus-menerus:
+ * loop otomatis tidur begitu cincin menyusul posisi pointer.
+ */
 export function Cursor() {
   const { variant, text } = useCursor();
-  const [isVisible, setIsVisible] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(false);
 
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
-
-  const springConfig = { damping: 25, stiffness: 300, mass: 0.5 };
-  const cursorXSpring = useSpring(cursorX, springConfig);
-  const cursorYSpring = useSpring(cursorY, springConfig);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Check if device is touch-based
-    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-      setIsMobile(true);
-      return;
-    }
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    setEnabled(true);
 
-    const moveCursor = (e: MouseEvent) => {
-      cursorX.set(e.clientX);
-      cursorY.set(e.clientY);
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let rafId: number | null = null;
+
+    const tick = () => {
+      ringX += (targetX - ringX) * 0.22;
+      ringY += (targetY - ringY) * 0.22;
+
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      }
+
+      if (Math.hypot(targetX - ringX, targetY - ringY) > 0.2) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
     };
 
-    const handleMouseEnter = () => setIsVisible(true);
-    const handleMouseLeave = () => setIsVisible(false);
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      setVisible(true);
 
-    window.addEventListener('mousemove', moveCursor);
-    document.body.addEventListener('mouseenter', handleMouseEnter);
-    document.body.addEventListener('mouseleave', handleMouseLeave);
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
+      }
 
-    setIsVisible(true);
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const handleLeave = () => setVisible(false);
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    document.documentElement.addEventListener('mouseleave', handleLeave);
 
     return () => {
-      window.removeEventListener('mousemove', moveCursor);
-      document.body.removeEventListener('mouseenter', handleMouseEnter);
-      document.body.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.documentElement.removeEventListener('mouseleave', handleLeave);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [cursorX, cursorY]);
+  }, []);
 
-  if (isMobile) return null;
+  if (!enabled) return null;
 
-  const variants = {
-    default: {
-      width: 16,
-      height: 16,
-      backgroundColor: 'white',
-      mixBlendMode: 'difference' as any,
-      opacity: isVisible ? 1 : 0,
-    },
-    hover: {
-      width: 60,
-      height: 60,
-      backgroundColor: 'rgba(255, 255, 255, 0.15)',
-      mixBlendMode: 'normal' as any,
-      opacity: isVisible ? 1 : 0,
-    },
-    text: {
-      width: 80,
-      height: 80,
-      backgroundColor: 'white',
-      mixBlendMode: 'normal' as any,
-      opacity: isVisible ? 1 : 0,
-    },
-    hidden: {
-      width: 16,
-      height: 16,
-      opacity: 0,
-    },
-  };
+  const isHover = variant === 'hover';
+  const isText = variant === 'text';
+  const isHidden = variant === 'hidden' || !visible;
 
   return (
     <>
-      <motion.div
-        className="fixed top-0 left-0 rounded-full pointer-events-none z-[100] flex items-center justify-center -translate-x-1/2 -translate-y-1/2"
-        style={{
-          x: cursorXSpring,
-          y: cursorYSpring,
-        }}
-        animate={variants[variant]}
-        transition={{ type: 'tween', duration: 0.15, ease: 'easeOut' }}
+      <div
+        ref={ringRef}
+        aria-hidden="true"
+        className={`fixed top-0 left-0 pointer-events-none z-[100] rounded-full flex items-center justify-center transition-[width,height,opacity,background-color,border-color] duration-200 will-change-transform ${
+          isHidden ? 'opacity-0' : 'opacity-100'
+        } ${
+          isText
+            ? 'w-20 h-20 bg-primary border border-primary'
+            : isHover
+              ? 'w-12 h-12 bg-amber-400/10 border border-amber-300/60'
+              : 'w-7 h-7 bg-transparent border border-white/25'
+        }`}
       >
-        {variant === 'text' && (
-          <span className="text-background text-xs font-bold tracking-widest">{text}</span>
+        {isText && (
+          <span className="text-background text-[10px] font-bold tracking-widest uppercase">{text}</span>
         )}
-      </motion.div>
+      </div>
+
+      <div
+        ref={dotRef}
+        aria-hidden="true"
+        className={`fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-amber-300 pointer-events-none z-[100] transition-opacity duration-150 will-change-transform ${
+          isHidden || isText ? 'opacity-0' : 'opacity-90'
+        }`}
+      />
     </>
   );
 }

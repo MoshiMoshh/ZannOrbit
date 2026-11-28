@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Magical Paradise";
+  src:
+    url("/fonts/MagicalParadise.woff2") format("woff2"),
+    url("/fonts/MagicalParadise.otf") format("opentype"),
+    url("/fonts/MagicalParadise.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   /* Colors */
   --color-background: #0a0a0b;
@@ -18,6 +29,7 @@
   /* Font Families */
   --font-sans: "Geist Sans", "Inter", system-ui, sans-serif;
   --font-mono: "Geist Mono", "JetBrains Mono", monospace;
+  --font-display: "Magical Paradise", Georgia, serif;
 
   /* Radius */
   --radius-default: 20px;
@@ -140,4 +152,117 @@ section {
 .dot-pattern {
   background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+/* Seamless opposing marquee animations */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 38s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+/* Lightweight GPU-composited animations for OrbitBackground */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.88;
+  }
+}
+
+@keyframes telemetry-ping {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes trajectory-glide {
+  from {
+    stroke-dashoffset: 2510;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.orbit-spin-slow {
+  animation: orbit-spin 130s linear infinite;
+  will-change: transform;
+}
+
+.orbit-spin-medium {
+  animation: orbit-spin 54s linear infinite;
+  will-change: transform;
+}
+
+.orbit-spin-reverse-slow {
+  animation: orbit-spin-reverse 155s linear infinite;
+  will-change: transform;
+}
+
+.orbit-radar-sweep {
+  animation: orbit-spin 20s linear infinite;
+  will-change: transform;
+}
+
+.star-twinkle-a {
+  animation: star-twinkle 5.5s ease-in-out infinite;
+}
+
+.star-twinkle-b {
+  animation: star-twinkle 8s ease-in-out -3.2s infinite;
+}
+
+.orbit-node-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: telemetry-ping 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.orbit-trajectory-pulse {
+  animation: trajectory-glide 16s linear infinite;
 }

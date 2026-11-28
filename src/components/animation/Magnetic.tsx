@@ -1,41 +1,45 @@
-import { useRef, ReactNode, MouseEvent } from 'react';
-import { motion, useSpring, useMotionValue } from 'framer-motion';
+import { useRef, ReactNode, PointerEvent } from 'react';
+import { waapi } from 'animejs/waapi';
 
 export function Magnetic({ children, className = '' }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
 
-  const springX = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 });
-  const springY = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 });
-
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || !ref.current) return;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
-    const centerX = left + width / 2;
-    const centerY = top + height / 2;
-    const distanceX = e.clientX - centerX;
-    const distanceY = e.clientY - centerY;
-    
-    x.set(distanceX * 0.35);
-    y.set(distanceY * 0.35);
+    const dx = (e.clientX - (left + width / 2)) * 0.28;
+    const dy = (e.clientY - (top + height / 2)) * 0.28;
+
+    waapi.animate(ref.current, {
+      translate: `${dx.toFixed(1)}px ${dy.toFixed(1)}px`,
+      duration: 280,
+      ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    });
   };
 
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
+  const handlePointerLeave = () => {
+    if (!ref.current) return;
+    const el = ref.current;
+    const anim = waapi.animate(el, {
+      translate: '0px 0px',
+      duration: 420,
+      ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      persist: false,
+    });
+    anim.then(() => {
+      anim.cancel();
+      el.style.translate = '';
+    });
   };
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ x: springX, y: springY }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className={className}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

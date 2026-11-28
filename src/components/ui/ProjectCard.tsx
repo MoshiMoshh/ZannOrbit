@@ -1,6 +1,5 @@
-import { useRef, MouseEvent } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { useRef, PointerEvent } from 'react';
+import { ArrowUpRight, Code2 } from 'lucide-react';
 import { GlassCard } from './GlassCard';
 import { Tag } from './Tag';
 
@@ -21,77 +20,105 @@ export function ProjectCard({
   description,
   image,
   techStack,
+  githubUrl,
   liveUrl,
 }: ProjectCardProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
-  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["5deg", "-5deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-5deg", "5deg"]);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || !cardRef.current) return;
+    const el = cardRef.current;
+    const cx = e.clientX;
+    const cy = e.clientY;
+
+    if (rafRef.current !== null) return;
+    rafRef.current = requestAnimationFrame(() => {
+      const rect = el.getBoundingClientRect();
+      const nx = (cx - rect.left) / rect.width - 0.5;
+      const ny = (cy - rect.top) / rect.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${(-ny * 4).toFixed(2)}deg) rotateY(${(nx * 4).toFixed(2)}deg) translate3d(0, -3px, 0)`;
+      rafRef.current = null;
+    });
   };
-  const handleMouseLeave = () => { x.set(0); y.set(0); };
+
+  const handlePointerLeave = () => {
+    if (!cardRef.current) return;
+    cardRef.current.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
+  };
 
   return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ perspective: 800, transformStyle: "preserve-3d" }}
-      className="h-full"
+    <div
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="h-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
     >
-      <motion.div style={{ rotateX, rotateY, transformStyle: "preserve-3d" }} className="h-full">
-        <GlassCard className="h-full flex flex-col group" hoverLift={false}>
-          {/* Top: Category + Title + Description */}
-          <div className="p-5 pb-3 flex-1">
-            <div className="flex items-start justify-between mb-3">
-              <Tag label={category} />
+      <GlassCard className="h-full flex flex-col group" hoverLift={false}>
+        <div className="p-5 pb-3 flex-1">
+          <div className="flex items-start justify-between gap-3 mb-3">
+            <Tag label={category} />
+            <div className="flex items-center gap-2">
+              {githubUrl && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Kode sumber ${title}`}
+                  className="w-9 h-9 rounded-full bg-white/5 border border-border flex items-center justify-center text-secondary hover:text-primary hover:bg-white/10 transition-colors"
+                >
+                  <Code2 className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
               {liveUrl && (
                 <a
                   href={liveUrl}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Buka ${title}`}
-                  className="w-8 h-8 rounded-full bg-white/5 border border-border flex items-center justify-center text-secondary hover:text-primary hover:bg-white/10 transition-colors"
+                  className="w-9 h-9 rounded-full bg-white/5 border border-border flex items-center justify-center text-secondary hover:text-primary hover:bg-white/10 transition-colors"
                 >
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               )}
             </div>
-            <h3 className="text-lg font-bold text-primary mb-2">{title}</h3>
-                        <p className="text-secondary text-sm leading-relaxed">
-              {description}
-            </p>
           </div>
 
-          {/* Image Placeholder */}
-          <div className="mx-5 aspect-[16/10] rounded-lg bg-surface/60 border border-border overflow-hidden relative mb-4">
-            {image ? (
-              <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-secondary/20 text-xs bg-gradient-to-br from-white/[0.02] to-transparent">
-                [Screenshot]
-              </div>
-            )}
-          </div>
+          <h3 className="text-lg font-bold text-primary mb-2 group-hover:text-amber-200 transition-colors">
+            {title}
+          </h3>
+          <p className="text-secondary text-sm leading-relaxed">{description}</p>
+        </div>
 
-          {/* Tech Tags */}
-          <div className="px-5 pb-5 flex flex-wrap gap-2">
-            {techStack.map((tech) => (
-              <span key={tech} className="text-[11px] font-medium text-secondary/70 bg-white/5 border border-border/50 px-2.5 py-1 rounded-md">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </GlassCard>
-      </motion.div>
-    </motion.div>
+        <div className="mx-5 aspect-[16/10] rounded-lg bg-surface/60 border border-border overflow-hidden relative mb-4">
+          {image ? (
+            <img
+              src={image}
+              alt={title}
+              width={640}
+              height={400}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-secondary text-xs bg-surface">
+              [Screenshot]
+            </div>
+          )}
+        </div>
+
+        <div className="px-5 pb-5 flex flex-wrap gap-2">
+          {techStack.map((tech) => (
+            <span
+              key={tech}
+              className="text-[11px] font-medium text-secondary bg-white/5 border border-border px-2.5 py-1 rounded-md"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </GlassCard>
+    </div>
   );
 }

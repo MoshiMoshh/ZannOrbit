@@ -1,5 +1,4 @@
 import { ReactNode, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 interface TooltipProps {
   content: string;
@@ -19,25 +18,20 @@ export function Tooltip({ content, children, position = 'top', className = '' }:
   };
 
   return (
-    <div 
+    <div
       className={`relative inline-block ${className}`}
       onMouseEnter={() => setIsVisible(true)}
       onMouseLeave={() => setIsVisible(false)}
     >
       {children}
-      <AnimatePresence>
-        {isVisible && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.15 }}
-            className={`absolute z-50 px-3 py-1.5 text-xs font-medium text-background bg-primary rounded-md whitespace-nowrap pointer-events-none ${positionClasses[position]}`}
-          >
-            {content}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        role="tooltip"
+        className={`absolute z-50 px-3 py-1.5 text-xs font-medium text-background bg-primary rounded-md whitespace-nowrap pointer-events-none transition-[opacity,transform] duration-150 ${
+          positionClasses[position]
+        } ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
+      >
+        {content}
+      </div>
     </div>
   );
 }
