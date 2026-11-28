@@ -84,12 +84,15 @@ export function Button({
   );
 
   if (href) {
+    const isExternal = /^https?:\/\//i.test(href);
     return (
       <a
         ref={(node) => {
           ref.current = node;
         }}
         href={href}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
         download={download}
         onClick={onClick}
         onPointerMove={handlePointerMove}

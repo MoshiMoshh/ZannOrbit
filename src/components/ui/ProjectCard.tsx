@@ -63,7 +63,7 @@ export function ProjectCard({
                 <a
                   href={githubUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={`Kode sumber ${title}`}
                   className="w-9 h-9 rounded-full bg-white/5 border border-border flex items-center justify-center text-secondary hover:text-primary hover:bg-white/10 transition-colors"
                 >
@@ -74,7 +74,7 @@ export function ProjectCard({
                 <a
                   href={liveUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={`Buka ${title}`}
                   className="w-9 h-9 rounded-full bg-white/5 border border-border flex items-center justify-center text-secondary hover:text-primary hover:bg-white/10 transition-colors"
                 >
@@ -84,7 +84,7 @@ export function ProjectCard({
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-primary mb-2 group-hover:text-amber-200 transition-colors">
+          <h3 className="text-lg font-bold text-primary mb-2 group-hover:text-accent transition-colors">
             {title}
           </h3>
           <p className="text-secondary text-sm leading-relaxed">{description}</p>

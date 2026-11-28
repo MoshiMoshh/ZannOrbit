@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/Button';
 import { RevealOnScroll } from '@/components/animation/RevealOnScroll';
 
 const CONTACT_INFO = [
-  { icon: Mail, label: 'Email', value: 'contact@zannvoid.my.id', href: 'mailto:contact@zannvoid.my.id' },
+  { icon: Mail, label: 'Email', value: 'zannthemida@gmail.com', href: 'mailto:zannthemida@gmail.com' },
   { icon: MapPin, label: 'Location', value: 'Indonesia' },
-  { icon: Briefcase, label: 'Availability', value: 'Freelance / Fulltime' },
+  { icon: Briefcase, label: 'Availability', value: 'Open for PKL' },
 ];
 
 export function Contact() {
@@ -17,7 +17,7 @@ export function Contact() {
 
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[min(600px,100vw)] h-[280px] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.08),transparent_70%)]"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[min(600px,100vw)] h-[280px] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(232,178,76,0.08),transparent_70%)]"
       />
 
       <Container>
@@ -25,11 +25,13 @@ export function Contact() {
           <GlassCard className="p-10 md:p-14 lg:p-16 relative overflow-hidden" opacity={0.03}>
             <div className="flex flex-col items-center text-center gap-10 relative z-10">
               <div>
-                <div className="w-14 h-[2px] bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full mx-auto mb-6" />
+                <div className="w-14 h-[2px] bg-accent rounded-full mx-auto mb-6" />
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-tight mb-4">
-                  Let's work
+                  Open for PKL
                   <br />
-                  <span className="gradient-text">together</span>
+                  <span className="font-blackletter font-normal text-5xl md:text-6xl lg:text-7xl tracking-normal gradient-text">
+                    together
+                  </span>
                 </h2>
                 <p className="text-secondary text-base max-w-md mx-auto">
                   Ada project atau ide? Langsung hubungi aja, selalu terbuka buat diskusi.
@@ -40,7 +42,7 @@ export function Contact() {
                 {CONTACT_INFO.map((info) => {
                   const inner = (
                     <GlassCard className="px-5 py-4 text-center h-full" hoverLift={Boolean(info.href)}>
-                      <info.icon className="w-4 h-4 text-amber-300 mx-auto mb-2" />
+                      <info.icon className="w-4 h-4 text-accent mx-auto mb-2" />
                       <div className="text-[10px] text-secondary uppercase tracking-wider mb-1">{info.label}</div>
                       <div className="text-xs font-medium text-primary">{info.value}</div>
                     </GlassCard>
@@ -58,7 +60,7 @@ export function Contact() {
                 })}
               </RevealOnScroll>
 
-              <Button variant="primary" size="lg" icon={ArrowUpRight} magnetic href="mailto:contact@zannvoid.my.id">
+              <Button variant="primary" size="lg" icon={ArrowUpRight} magnetic href="mailto:zannthemida@gmail.com">
                 CONTACT ME
               </Button>
             </div>

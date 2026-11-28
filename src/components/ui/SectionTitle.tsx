@@ -47,7 +47,7 @@ export function SectionTitle({ eyebrow, action, className = '', centered = false
         <div
           ref={barRef}
           style={{ transformOrigin: centered ? 'center' : 'left center' }}
-          className={`w-10 h-[2px] bg-gradient-to-r from-amber-400 to-emerald-400 mb-4 rounded-full ${centered ? 'mx-auto' : ''}`}
+          className={`w-10 h-[2px] bg-accent mb-4 rounded-full ${centered ? 'mx-auto' : ''}`}
         />
         <h2 className="text-xs md:text-sm font-semibold tracking-[0.2em] text-secondary uppercase">
           {eyebrow}

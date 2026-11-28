@@ -82,7 +82,7 @@ export function Cursor() {
           isText
             ? 'w-20 h-20 bg-primary border border-primary'
             : isHover
-              ? 'w-12 h-12 bg-amber-400/10 border border-amber-300/60'
+              ? 'w-12 h-12 bg-accent/10 border border-accent/60'
               : 'w-7 h-7 bg-transparent border border-white/25'
         }`}
       >
@@ -94,7 +94,7 @@ export function Cursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className={`fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-amber-300 pointer-events-none z-[100] transition-opacity duration-150 will-change-transform ${
+        className={`fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-accent pointer-events-none z-[100] transition-opacity duration-150 will-change-transform ${
           isHidden || isText ? 'opacity-0' : 'opacity-90'
         }`}
       />

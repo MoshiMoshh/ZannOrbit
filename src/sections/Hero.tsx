@@ -12,7 +12,7 @@ const SOCIAL_LINKS = [
   { icon: Globe, href: 'https://github.com/MoshiMoshh', label: 'GitHub' },
   { icon: Briefcase, href: 'https://linkedin.com/in/bendzanukamagifi', label: 'LinkedIn' },
   { icon: Camera, href: 'https://instagram.com/zannvoid', label: 'Instagram' },
-  { icon: Mail, href: 'mailto:contact@zannvoid.my.id', label: 'Email' },
+  { icon: Mail, href: 'mailto:zannthemida@gmail.com', label: 'Email' },
 ];
 
 const TECH_ICONS = [
@@ -47,7 +47,7 @@ function TypedLead() {
   return (
     <p className="text-secondary text-base max-w-[420px] mt-4 leading-relaxed min-h-[104px]">
       {typedText}
-      <span className="inline-block w-[2px] h-5 ml-0.5 bg-amber-400 animate-pulse align-middle" />
+      <span className="inline-block w-[2px] h-5 ml-0.5 bg-accent animate-pulse align-middle" />
     </p>
   );
 }
@@ -136,18 +136,23 @@ export function Hero() {
           className="p-3 flex flex-col gap-2 !rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_0_0_1px_rgba(255,255,255,0.06)] bg-white/[0.03]"
           opacity={0}
         >
-          {SOCIAL_LINKS.map((link, idx) => (
-            <a
-              key={idx}
-              href={link.href}
-              aria-label={link.label}
-              className="w-10 h-10 relative z-10 flex items-center justify-center rounded-full text-secondary hover:text-primary transition-colors duration-200 hover:bg-white/10 group"
-              onMouseEnter={() => setVariant('hover')}
-              onMouseLeave={() => setVariant('default')}
-            >
-              <link.icon className="w-[18px] h-[18px] transition-transform duration-200 group-hover:scale-110" strokeWidth={1.5} />
-            </a>
-          ))}
+          {SOCIAL_LINKS.map((link, idx) => {
+            const isExternal = /^https?:\/\//i.test(link.href);
+            return (
+              <a
+                key={idx}
+                href={link.href}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                aria-label={link.label}
+                className="w-10 h-10 relative z-10 flex items-center justify-center rounded-full text-secondary hover:text-primary transition-colors duration-200 hover:bg-white/10 group"
+                onMouseEnter={() => setVariant('hover')}
+                onMouseLeave={() => setVariant('default')}
+              >
+                <link.icon className="w-[18px] h-[18px] transition-transform duration-200 group-hover:scale-110" strokeWidth={1.5} />
+              </a>
+            );
+          })}
         </GlassCard>
       </div>
 
@@ -200,12 +205,14 @@ export function Hero() {
               <div className="rounded-[20px] border border-border bg-surface/55 overflow-hidden">
                 {/* Baris 1: statement + status */}
                 <div className="grid grid-cols-1 sm:grid-cols-[1fr_minmax(0,220px)]">
-                  <div className="p-7 md:p-9">
-                    <p className="text-xs font-medium text-secondary mb-5">Pendekatan</p>
+                  <div className="p-7 md:p-9 flex items-center">
                     <h3 className="text-2xl md:text-[28px] text-secondary leading-snug">
                       Building digital experiences with{' '}
-                      <span className="font-semibold text-primary">clean code</span> and{' '}
-                      <span className="font-semibold text-primary underline decoration-amber-400/70 decoration-2 underline-offset-[6px]">
+                      <span className="font-semibold text-primary underline decoration-accent/80 decoration-2 underline-offset-[6px]">
+                        clean code
+                      </span>{' '}
+                      and{' '}
+                      <span className="font-semibold text-primary underline decoration-accent/80 decoration-2 underline-offset-[6px]">
                         great design.
                       </span>
                     </h3>
@@ -213,11 +220,11 @@ export function Hero() {
                   <dl className="border-t sm:border-t-0 sm:border-l border-border p-7 flex flex-col gap-5 text-sm">
                     <div>
                       <dt className="text-xs text-secondary mb-1">Status</dt>
-                      <dd className="font-semibold text-primary">Open to collaborate</dd>
+                      <dd className="font-semibold text-primary">Open for PKL</dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-secondary mb-1">Tipe kerja</dt>
-                      <dd className="text-primary">Freelance &amp; full-time</dd>
+                      <dt className="text-xs text-secondary mb-1">Program</dt>
+                      <dd className="text-primary">PKL (Praktik Kerja Lapangan)</dd>
                     </div>
                     <div>
                       <dt className="text-xs text-secondary mb-1">Basis</dt>
@@ -226,32 +233,54 @@ export function Hero() {
                   </dl>
                 </div>
 
-                {/* Baris 2: file config berisi data asli */}
-                <figure className="border-t border-border">
-                  <figcaption className="flex items-center justify-between px-5 py-2.5 border-b border-border text-xs text-secondary font-mono">
-                    <span>zann.config.ts</span>
-                    <span>TypeScript</span>
+                {/* Baris 2: file config bergaya dark macOS window */}
+                <figure className="border-t border-border bg-[#0c0c0e]">
+                  <figcaption className="grid grid-cols-3 items-center px-5 py-3 border-b border-border bg-[#141417] text-xs font-mono">
+                    <div className="flex items-center gap-2" aria-hidden="true">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                    </div>
+                    <span className="text-center font-medium text-primary/90 truncate">zann.config.ts</span>
+                    <span className="text-right text-secondary">TypeScript</span>
                   </figcaption>
-                  <div className="p-5 font-mono text-[12px] md:text-[13px] leading-[1.85] text-secondary overflow-x-auto bg-background/65 whitespace-pre">
-                    <div data-code-line>
-                      <span className="text-purple-300">export const</span>{' '}
-                      <span className="text-amber-300">zann</span> = {'{'}
+                  <div className="p-5 font-mono text-[12px] md:text-[13px] leading-[1.85] text-secondary overflow-x-auto whitespace-pre">
+                    <div className="flex min-w-max">
+                      <div aria-hidden="true" className="pr-5 text-right text-secondary/45 select-none">
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                        <div>6</div>
+                      </div>
+                      <div>
+                        <div data-code-line>
+                          <span className="text-[#c678dd]">export const</span>{' '}
+                          <span className="text-[#61afef]">zann</span>{' '}
+                          <span className="text-[#56b6c2]">=</span> {'{'}
+                        </div>
+                        <div data-code-line>
+                          {'  '}<span className="text-[#e06c75]">role</span>:{' '}
+                          <span className="text-[#98c379]">{"'Fullstack Developer'"}</span>,
+                        </div>
+                        <div data-code-line>
+                          {'  '}<span className="text-[#e06c75]">studio</span>:{' '}
+                          <span className="text-[#98c379]">{"'ZannVoid Digital'"}</span>,
+                        </div>
+                        <div data-code-line>
+                          {'  '}<span className="text-[#e06c75]">focus</span>: [
+                          <span className="text-[#98c379]">{"'backend'"}</span>,{' '}
+                          <span className="text-[#98c379]">{"'server'"}</span>,{' '}
+                          <span className="text-[#98c379]">{"'automation'"}</span>],
+                        </div>
+                        <div data-code-line>
+                          {'  '}<span className="text-[#e06c75]">status</span>:{' '}
+                          <span className="text-[#98c379]">{"'open for PKL'"}</span>,
+                        </div>
+                        <div data-code-line>{'};'}</div>
+                      </div>
                     </div>
-                    <div data-code-line>
-                      {'  '}role: <span className="text-emerald-300">{"'Fullstack Developer'"}</span>,
-                    </div>
-                    <div data-code-line>
-                      {'  '}studio: <span className="text-emerald-300">{"'ZannVoid Digital'"}</span>,
-                    </div>
-                    <div data-code-line>
-                      {'  '}focus: [<span className="text-emerald-300">{"'backend'"}</span>,{' '}
-                      <span className="text-emerald-300">{"'server'"}</span>,{' '}
-                      <span className="text-emerald-300">{"'automation'"}</span>],
-                    </div>
-                    <div data-code-line>
-                      {'  '}status: <span className="text-emerald-300">{"'open to collaborate'"}</span>,
-                    </div>
-                    <div data-code-line>{'};'}</div>
                   </div>
                 </figure>
 

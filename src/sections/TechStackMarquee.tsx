@@ -47,7 +47,7 @@ export function TechStackMarquee() {
               {TECH_STACK_MARQUEE.map((tech, idx) => (
                 <span
                   key={`m1-${copy}-${idx}`}
-                  className="text-5xl md:text-7xl font-bold tracking-tight text-accent-purple/75 transition-colors duration-300 hover:text-[#b4b3ff] cursor-default select-none"
+                  className="text-5xl md:text-7xl font-bold tracking-tight text-primary/50 transition-colors duration-300 hover:text-accent cursor-default select-none"
                 >
                   {tech}
                 </span>
@@ -72,7 +72,7 @@ export function TechStackMarquee() {
               {TECH_STACK_MARQUEE_INFRA.map((tech, idx) => (
                 <span
                   key={`m2-${copy}-${idx}`}
-                  className="text-5xl md:text-7xl font-bold tracking-tight text-accent-blue/75 transition-colors duration-300 hover:text-[#96beff] cursor-default select-none"
+                  className="text-5xl md:text-7xl font-bold tracking-tight text-accent/70 transition-colors duration-300 hover:text-accent-bright cursor-default select-none"
                 >
                   {tech}
                 </span>

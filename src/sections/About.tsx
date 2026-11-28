@@ -101,7 +101,7 @@ export function About() {
                       className="w-full h-full object-cover grayscale hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                     />
                   </div>
-                  <div className="absolute -bottom-3 -right-3 w-24 h-24 border border-amber-400/20 rounded-2xl -z-10" />
+                  <div className="absolute -bottom-3 -right-3 w-24 h-24 border border-accent/25 rounded-2xl -z-10" />
                 </div>
               </RevealOnScroll>
 
@@ -137,7 +137,7 @@ export function About() {
                 <GlassCard key={skill.name} className="p-5 group" hoverLift>
                   <div className="flex items-center gap-4 mb-4">
                     <div className="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center shrink-0">
-                      <skill.icon className="w-4 h-4 text-secondary group-hover:text-amber-300 transition-colors" />
+                      <skill.icon className="w-4 h-4 text-secondary group-hover:text-accent transition-colors" />
                     </div>
 
                     <div className="flex-1 flex justify-between items-center">
@@ -162,7 +162,7 @@ export function About() {
                       style={{
                         width: `${skill.percentage}%`,
                         transformOrigin: 'left center',
-                        background: 'linear-gradient(90deg, rgba(251,191,36,0.75), rgba(52,211,153,0.85))',
+                        background: 'linear-gradient(90deg, rgba(242,242,243,0.45), rgba(232,178,76,0.9))',
                       }}
                       className="h-full rounded-full"
                     />

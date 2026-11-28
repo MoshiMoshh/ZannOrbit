@@ -61,23 +61,23 @@ export function Experience() {
               <div
                 ref={spineRef}
                 style={{ transformOrigin: 'top center' }}
-                className="w-full h-full bg-gradient-to-b from-amber-400/45 via-emerald-400/30 to-transparent"
+                className="w-full h-full bg-gradient-to-b from-accent/45 via-white/15 to-transparent"
               />
             </div>
 
-            <div className="md:hidden absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-amber-400/40 via-border to-transparent" />
+            <div className="md:hidden absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-accent/40 via-border to-transparent" />
 
-            <div className="flex flex-col gap-14">
+            <div className="flex flex-col gap-8">
               {EXPERIENCES.map((exp, idx) => {
                 const isEven = idx % 2 === 0;
 
                 return (
                   <div
-                    key={idx}
+                    key={exp.role}
                     className={`relative flex md:justify-between items-center w-full ${isEven ? 'md:flex-row-reverse' : ''}`}
                   >
                     <div className="absolute left-[-33px] md:left-1/2 md:-translate-x-1/2 z-10">
-                      <div className="w-3 h-3 rounded-full bg-amber-400 border-[3px] border-background" />
+                      <div className="w-3 h-3 rounded-full bg-accent border-[3px] border-background" />
                     </div>
 
                     <div className="hidden md:block w-[45%]" />
@@ -85,17 +85,17 @@ export function Experience() {
                     {/* Kartu kiri meluncur dari kiri, kartu kanan meluncur dari kanan */}
                     <RevealOnScroll
                       variant={isEven ? 'slide-right' : 'slide-left'}
-                      delay={idx * 0.1}
+                      delay={Math.min(idx * 0.05, 0.25)}
                       className="w-full md:w-[45%]"
                     >
                       <GlassCard className="p-6 md:p-7 group" hoverLift>
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
                           <h3 className="text-lg font-bold text-primary">{exp.role}</h3>
                           <span className="text-xs font-medium text-secondary bg-white/[0.03] border border-white/5 px-3 py-1 rounded-full w-fit font-mono">
-                            {exp.startDate} - {exp.endDate}
+                            {exp.category}
                           </span>
                         </div>
-                        <h4 className="text-base text-emerald-300 mb-4 font-medium">{exp.company}</h4>
+                        <h4 className="text-sm text-accent mb-3 font-medium">{exp.company}</h4>
                         <p className="text-secondary text-sm leading-relaxed mb-5">{exp.description}</p>
                         <div className="flex flex-wrap gap-2">
                           {exp.technologies.map((tech) => (

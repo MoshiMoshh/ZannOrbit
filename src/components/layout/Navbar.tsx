@@ -113,7 +113,7 @@ export function Navbar() {
 
         <div className="flex items-center justify-between px-5 lg:px-7 py-3 transition-all duration-500" id="nav-inner">
           <a href="#home" className="text-lg font-bold tracking-tight text-primary hover:opacity-80 transition-opacity">
-            Zann<span className="text-amber-400">.</span>
+            Zann<span className="text-accent">.</span>
           </a>
 
           <div className="hidden lg:flex items-center gap-1">
@@ -129,7 +129,7 @@ export function Navbar() {
                   <span className="relative z-10">{item.label}</span>
                   <span
                     aria-hidden="true"
-                    className={`absolute -bottom-0.5 left-1/2 -translate-x-1/2 h-1 rounded-full bg-amber-400 transition-all duration-200 ${
+                    className={`absolute -bottom-0.5 left-1/2 -translate-x-1/2 h-1 rounded-full bg-accent transition-all duration-200 ${
                       activeItem === item.label ? 'w-3 opacity-100' : 'w-1 opacity-0'
                     }`}
                   />
@@ -181,7 +181,7 @@ export function Navbar() {
         >
           <div className="flex justify-between items-center mb-12">
             <span className="text-lg font-bold text-primary">
-              Zann<span className="text-amber-400">.</span>
+              Zann<span className="text-accent">.</span>
             </span>
             <button
               type="button"
