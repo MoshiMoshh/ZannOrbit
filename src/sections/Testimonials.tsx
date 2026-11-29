@@ -47,14 +47,18 @@ export function Testimonials() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <span className="text-sm font-bold text-accent">{testimonial.name.charAt(0)}</span>
+                      <span className="text-sm font-bold text-accent">
+                        {testimonial.name.replace(/^@/, '').charAt(0).toUpperCase()}
+                      </span>
                     )}
                   </div>
                   <div className="flex-1">
                     <h4 className="font-semibold text-primary text-sm">{testimonial.name}</h4>
-                    <p className="text-[11px] text-secondary">
-                      {testimonial.position} · {testimonial.company}
-                    </p>
+                    {(testimonial.position || testimonial.company) && (
+                      <p className="text-[11px] text-secondary">
+                        {[testimonial.position, testimonial.company].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
                   </div>
                   <div className="flex gap-0.5" aria-label={`Rating ${testimonial.rating} dari 5`}>
                     {[...Array(testimonial.rating)].map((_, i) => (

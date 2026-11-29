@@ -9,9 +9,9 @@ import { SKILLS } from '@/data/skills';
 import { RevealOnScroll } from '@/components/animation/RevealOnScroll';
 
 const STATS = [
-  { value: '5+', label: 'Years Experience' },
-  { value: '100+', label: 'Projects Completed' },
-  { value: '30+', label: 'Happy Clients' },
+  { value: '4+', label: 'Years Coding' },
+  { value: '10+', label: 'Clients & Orders' },
+  { value: 'XI PPLG', label: 'SMKS Bhakti Insani' },
 ];
 
 export function About() {
@@ -127,7 +127,7 @@ export function About() {
           </div>
 
           {/* Skills Panel */}
-          <section id="skills" ref={skillsSectionRef}>
+          <section id="skills" ref={skillsSectionRef} className="font-geist">
             <RevealOnScroll variant="fade-up">
               <SectionTitle eyebrow="MY SKILLS" className="mb-12" />
             </RevealOnScroll>
@@ -136,8 +136,16 @@ export function About() {
               {SKILLS.map((skill, idx) => (
                 <GlassCard key={skill.name} className="p-5 group" hoverLift>
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center shrink-0">
-                      <skill.icon className="w-4 h-4 text-secondary group-hover:text-accent transition-colors" />
+                    <div className="w-10 h-10 bg-transparent flex items-center justify-center shrink-0">
+                      <img
+                        src={skill.image}
+                        alt={skill.name}
+                        width={28}
+                        height={28}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-7 h-7 object-contain transition-transform duration-300 group-hover:scale-110"
+                      />
                     </div>
 
                     <div className="flex-1 flex justify-between items-center">

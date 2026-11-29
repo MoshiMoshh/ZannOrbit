@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Download, Globe, Briefcase, Camera, Mail } from 'lucide-react';
 import { waapi } from 'animejs/waapi';
 import { stagger } from 'animejs/utils';
@@ -31,22 +31,36 @@ const STACK = ['Node.js', 'Laravel', 'Python', 'MySQL', 'MongoDB', 'Supabase', '
 const LEAD_TEXT =
   'Fullstack & Infrastructur, Ngerjain logic backend, ngatur server, install OS dan eksperimen dengan AI agents.';
 
+const STAR_ORBIT_PATH =
+  "path('M 38 140 C -14 112, 26 36, 178 15 C 278 1, 344 14, 382 42')";
+
 function TypedLead() {
-  const [typedText, setTypedText] = useState('');
+  const textRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+    el.textContent = '';
     let i = 0;
-    const interval = setInterval(() => {
-      i++;
-      setTypedText(LEAD_TEXT.slice(0, i));
-      if (i >= LEAD_TEXT.length) clearInterval(interval);
-    }, 34);
-    return () => clearInterval(interval);
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+
+    const startTimer = setTimeout(() => {
+      intervalId = setInterval(() => {
+        i++;
+        el.textContent = LEAD_TEXT.slice(0, i);
+        if (i >= LEAD_TEXT.length && intervalId) clearInterval(intervalId);
+      }, 32);
+    }, 380);
+
+    return () => {
+      clearTimeout(startTimer);
+      if (intervalId) clearInterval(intervalId);
+    };
   }, []);
 
   return (
     <p className="text-secondary text-base max-w-[420px] mt-4 leading-relaxed min-h-[104px]">
-      {typedText}
+      <span ref={textRef} />
       <span className="inline-block w-[2px] h-5 ml-0.5 bg-accent animate-pulse align-middle" />
     </p>
   );
@@ -55,9 +69,30 @@ function TypedLead() {
 export function Hero() {
   const { setVariant } = useCursor();
   const headingWrapRef = useRef<HTMLHeadingElement>(null);
+  const orbitSvgRef = useRef<SVGSVGElement>(null);
+  const starGroupRef = useRef<SVGGElement>(null);
+  const starGlintRef = useRef<SVGGElement>(null);
+  const isOrbitReadyRef = useRef(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  const handleEmblemEnter = () => {
+    if (!isOrbitReadyRef.current || !starGlintRef.current) return;
+    const glint = starGlintRef.current;
+    const gAnim = waapi.animate(glint, {
+      scale: [1, 1.24, 1],
+      rotate: ['0deg', '20deg', '0deg'],
+      duration: 520,
+      ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      persist: false,
+    });
+    gAnim.then(() => {
+      gAnim.cancel();
+    });
+  };
+
   useEffect(() => {
+    const activeAnims: Array<{ cancel: () => unknown }> = [];
+
     // Curtain mask reveal baris demi baris untuk H1 Hero
     if (headingWrapRef.current) {
       const lines = headingWrapRef.current.querySelectorAll<HTMLElement>('[data-hero-line]');
@@ -65,12 +100,13 @@ export function Hero() {
         const hAnim = waapi.animate(lines, {
           opacity: [0, 1],
           clipPath: ['inset(0% 0% 100% 0%)', 'inset(0% 0% 0% 0%)'],
-          translate: ['0 28px', '0 0px'],
-          duration: 820,
-          delay: stagger(140, { start: 120 }),
+          translate: ['0 22px', '0 0px'],
+          duration: 780,
+          delay: stagger(130, { start: 80 }),
           ease: 'cubic-bezier(0.16, 1, 0.3, 1)',
           persist: false,
         });
+        activeAnims.push(hAnim);
         hAnim.then(() => {
           hAnim.cancel();
           lines.forEach((el) => {
@@ -80,6 +116,49 @@ export function Hero() {
           });
         });
       }
+    }
+
+    if (orbitSvgRef.current) {
+      const orbitPaths = orbitSvgRef.current.querySelectorAll<SVGPathElement>('[data-orbit-path]');
+      if (orbitPaths.length > 0) {
+        const pAnim = waapi.animate(orbitPaths, {
+          strokeDashoffset: [1, 0],
+          duration: 1050,
+          delay: stagger(110, { start: 90 }),
+          ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          persist: false,
+        });
+        activeAnims.push(pAnim);
+        pAnim.then(() => {
+          pAnim.cancel();
+          orbitPaths.forEach((p) => {
+            p.style.strokeDashoffset = '0';
+          });
+        });
+      }
+    }
+
+    if (starGroupRef.current) {
+      const star = starGroupRef.current;
+      const starAnim = waapi.animate(star, {
+        offsetDistance: ['0%', '100%'],
+        opacity: [0, 1],
+        scale: [0.3, 1],
+        rotate: ['-140deg', '0deg'],
+        duration: 1250,
+        delay: 110,
+        ease: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        persist: false,
+      });
+      activeAnims.push(starAnim);
+      starAnim.then(() => {
+        starAnim.cancel();
+        star.style.offsetDistance = '100%';
+        star.style.opacity = '1';
+        star.style.scale = '1';
+        star.style.rotate = '0deg';
+        isOrbitReadyRef.current = true;
+      });
     }
 
     // Stagger baris kode zann.config.ts & ikon stack harian di panel kanan
@@ -125,6 +204,9 @@ export function Hero() {
         });
       }
     }
+    return () => {
+      activeAnims.forEach((a) => a.cancel());
+    };
   }, []);
 
   return (
@@ -160,17 +242,87 @@ export function Hero() {
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-10 items-center">
           {/* Left Column — Hero Text */}
           <div className="flex flex-col gap-8 lg:col-span-5 lg:pl-12 xl:pl-16 min-w-0">
-            <h1
-              ref={headingWrapRef}
-              className="font-display font-normal text-5xl md:text-6xl lg:text-[84px] leading-[1.08] tracking-normal"
+            <div
+              onMouseEnter={handleEmblemEnter}
+              className="relative inline-block w-fit min-w-[275px] md:min-w-[330px] lg:min-w-[365px] px-7 py-6 pr-12 md:px-9 md:py-7 md:pr-14 select-none"
             >
-              <span data-hero-line className="block text-primary">
-                Hi, I'm
-              </span>
-              <span data-hero-line className="block gradient-text">
-                Zann.
-              </span>
-            </h1>
+              <svg
+                ref={orbitSvgRef}
+                aria-hidden="true"
+                viewBox="0 0 430 215"
+                fill="none"
+                className="pointer-events-none absolute -inset-x-4 -inset-y-2 w-[calc(100%+32px)] h-[calc(100%+16px)] overflow-visible"
+              >
+                {/* Lengkungan orbit atas (mengelilingi kiri Z sampai ke dekat bintang) */}
+                <path
+                  data-orbit-path
+                  pathLength={1}
+                  style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
+                  d="M 48 144 C -10 124, 18 42, 174 16 C 276 -1, 348 12, 348 36 C 348 44, 340 49, 332 51"
+                  stroke="#e8b24c"
+                  strokeOpacity="0.82"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+
+                {/* Swoop tengah di bawah "Hi, I'm" yang mengait ke atas huruf n */}
+                <path
+                  data-orbit-path
+                  pathLength={1}
+                  style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
+                  d="M 168 82 C 216 88, 290 52, 340 58 C 358 60, 352 80, 318 98"
+                  stroke="#f2f2f3"
+                  strokeOpacity="0.38"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+
+                {/* Lengkungan ganda bawah penyangga "Zann." sesuai referensi */}
+                <path
+                  data-orbit-path
+                  pathLength={1}
+                  style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
+                  d="M 42 150 C 18 164, 24 192, 62 192 C 78 192, 92 186, 102 180 C 124 200, 212 192, 294 168 C 328 158, 352 158, 366 165"
+                  stroke="#e8b24c"
+                  strokeOpacity="0.68"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+
+                {/* Bintang 4 sudut yang bergerak sepanjang orbit menuju (382, 42) via GPU motion-path */}
+                <g
+                  ref={starGroupRef}
+                  style={{
+                    offsetPath: STAR_ORBIT_PATH,
+                    offsetDistance: '0%',
+                    offsetRotate: '0deg',
+                    opacity: 0,
+                  }}
+                >
+                  <g ref={starGlintRef}>
+                    <path
+                      d="M 0 -32 C 2.2 -8, 8 -2.2, 32 0 C 8 2.2, 2.2 8, 0 32 C -2.2 8, -8 2.2, -32 0 C -8 -2.2, -2.2 -8, 0 -32 Z"
+                      fill="#e8b24c"
+                    />
+                  </g>
+                </g>
+              </svg>
+
+              <h1 ref={headingWrapRef} className="relative z-10 -rotate-[4deg]">
+                <span
+                  data-hero-line
+                  className="block font-display text-[26px] md:text-[34px] lg:text-[38px] leading-none text-primary pl-14 md:pl-20 mb-2 tracking-normal"
+                >
+                  Hi, I'm
+                </span>
+                <span
+                  data-hero-line
+                  className="block font-display text-[64px] md:text-[82px] lg:text-[96px] leading-[0.88] text-primary pr-3 tracking-normal"
+                >
+                  Zann<span className="text-accent">.</span>
+                </span>
+              </h1>
+            </div>
 
             <RevealOnScroll variant="fade-up" delay={0.28}>
               <h2 className="text-lg md:text-xl font-medium text-secondary">
@@ -299,6 +451,7 @@ export function Hero() {
                           alt=""
                           width={20}
                           height={20}
+                          decoding="async"
                           className="w-5 h-5 object-contain"
                         />
                         <span className="text-[11px] sm:text-xs text-secondary">{tech.name}</span>
